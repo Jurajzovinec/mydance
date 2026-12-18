@@ -282,7 +282,7 @@ a { color: inherit; }
       var col = CAT_COLOR[c.cat];
       var media;
       if (c.video) {
-        media = '<p class="modal__title" id="modal-title">Mrkni video 👉</p><video controls playsinline preload="metadata" poster="' + c.video.poster + '">'
+        media = '<p class="modal__title" id="modal-title">Mrkni video 👉</p><video controls muted playsinline preload="metadata" poster="' + c.video.poster + '">'
           + c.video.sources.map(function (x) { return '<source src="' + x.src + '" type="' + x.type + '">'; }).join('') + '</video>';
       } else {
         media = '<p class="modal__title" id="modal-title">Zatiaľ bez videa 🥲, sorry!</p><p class="modal__hint">Skús iný prvok alebo kategóriu.</p>';
