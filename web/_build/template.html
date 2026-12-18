@@ -58,10 +58,6 @@ a { color: inherit; }
   text-shadow: var(--halo) 0 0 var(--tint), calc(var(--halo) * -1) 0 0 var(--tint), 0 var(--halo) 0 var(--tint), 0 calc(var(--halo) * -1) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * -.71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * -.71) 0 var(--tint); }
 .fcard--long .fcard__name { font-size: calc(var(--cw) * .112); }
 
-/* ---------- A4 strana s 9 kartičkami (merný rozmer 210 × 297 mm, okraj 8 mm, medzera 4 mm) ---------- */
-.sheet { background: #fff; width: 330px; aspect-ratio: 210 / 297; padding: 13px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: start; box-shadow: 0 24px 48px -24px rgba(0,0,0,.45); }
-.sheet .fcard { --cw: 79px; box-shadow: none; }
-
 /* ---------- Spoločné sekcie ---------- */
 .h-site { font: 700 34px/1.1 var(--font-head); color: var(--ink); }
 .sub { color: var(--muted); font-size: 17px; margin-top: 10px; }
@@ -84,14 +80,6 @@ a { color: inherit; }
 .v-b .b-hero .wrap { padding: 56px 0 72px; }
 .v-b .b-hero .eyebrow { color: var(--brand); margin-bottom: 22px; }
 .v-b .b-hero h1 { font: 900 clamp(44px, 6.2vw, 80px) / .95 var(--font-head); text-transform: uppercase; letter-spacing: -.03em; }
-.v-b .b-hero__cta { margin-top: 30px; }
-.v-b .b-hero__row { display: grid; grid-template-columns: 1fr .8fr; gap: 48px; align-items: center; margin-top: 44px; }
-.v-b .b-hero .lead { font-size: 19px; line-height: 1.55; color: #555; max-width: 44ch; margin: 0; }
-.v-b .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-.v-b .b-sheet { position: relative; display: grid; place-items: center; padding: 12px 0; }
-.v-b .b-sheet .sheet { position: relative; transform: rotate(-3deg); transition: transform .4s ease; }
-.v-b .b-sheet .sheet:hover { transform: rotate(0deg); }
-.v-b .b-sheet .tag { position: absolute; right: 0; bottom: 6px; font: 700 11px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .v-b .b-how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .v-b .b-how .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
 .v-b .step { padding: 30px 28px 36px; border-left: 1px solid var(--line); }
@@ -140,13 +128,13 @@ a { color: inherit; }
 .music { padding: 56px 0 64px; border-top: 1px solid var(--line); }
 .music__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; margin-top: 30px; }
 .music__label { font: 700 11px/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-.dj { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.dj a { display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; align-items: center; padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .15s, padding-left .15s; }
-.dj a:hover, .dj a:focus-visible { background: var(--wash); padding-left: 10px; }
-.dj b { font: 800 17px/1.2 var(--font-head); }
-.dj a:hover b { color: var(--brand); }
-.dj span { grid-column: 1; font-size: 14px; color: var(--muted); }
-.dj i { grid-column: 2; grid-row: 1 / span 2; font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal; white-space: nowrap; }
+.linklist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.linklist a { display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; align-items: center; padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .15s, padding-left .15s; }
+.linklist a:hover, .linklist a:focus-visible { background: var(--wash); padding-left: 10px; }
+.linklist b { font: 800 17px/1.2 var(--font-head); }
+.linklist a:hover b { color: var(--brand); }
+.linklist span { grid-column: 1; font-size: 14px; color: var(--muted); }
+.linklist i { grid-column: 2; grid-row: 1 / span 2; font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal; white-space: nowrap; }
 .song { background: #1b1b1b; color: #fff; padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 4px; }
 .song .music__label { color: #999; margin-bottom: 8px; }
 .song__title { font: 900 clamp(26px, 2.6vw, 34px) / 1.05 var(--font-head); }
@@ -156,6 +144,10 @@ a { color: inherit; }
 .song .btn--ghost { color: #fff; border-color: rgba(255,255,255,.5); }
 .song .btn--ghost:hover { border-color: #fff; }
 .tuts { padding: 0 0 64px; }
+/* ---------- Tréner: kontakt ---------- */
+.trainer { padding: 0 0 72px; }
+.trainer__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+
 .tuts .h-site { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tuts .tag { font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 10px; }
 .vid-group h3 { display: flex; align-items: center; gap: 10px; margin: 34px 0 0; font: 800 18px/1 var(--font-head); text-transform: uppercase; letter-spacing: .04em; color: var(--c-x); }
@@ -173,9 +165,8 @@ a { color: inherit; }
 
 /* ---------- Responzívne ---------- */
 @media (max-width: 900px) {
-  .v-b .b-hero__row { grid-template-columns: 1fr; }
   .v-b .b-nav .meta { display: none; }
-  .draw__grid, .music__grid { grid-template-columns: 1fr; }
+  .draw__grid, .music__grid, .trainer__grid { grid-template-columns: 1fr; }
   .vid .cat { display: inline-flex; }
   .draw__board { justify-content: flex-start; }
   .v-b .b-how .wrap { grid-template-columns: 1fr; }
@@ -184,14 +175,12 @@ a { color: inherit; }
 }
 @media (max-width: 560px) {
   .v-b .b-nav nav { display: none; }
-  .sheet { width: 290px; padding: 11px; }
-  .sheet .fcard { --cw: 69px; }
   .slot { --dw: 88px; }
   .draw__board { gap: 20px; }
   .slot:not(:first-child)::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .social a, .v-b .b-sheet .sheet, .slot .flip { transition: none; }
+  .btn, .social a, .slot .flip { transition: none; }
 }
 </style>
 </head>
@@ -210,17 +199,6 @@ a { color: inherit; }
     <div class="wrap">
       <p class="eyebrow">MyDANCE · Breakdance</p>
       <h1>Kartičky, hudba,<br>videá krokov<span class="dot">.</span></h1>
-      <div class="cta-row b-hero__cta">
-        <a class="btn btn--cta" href="karticky.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stiahnuť PDF</a>
-        <a class="btn btn--ghost" href="#hudba">Hudba na tréning</a>
-      </div>
-      <div class="b-hero__row">
-        <p class="lead">Základy breakdance na @@TOTAL@@ kartičkách, DJ mixy na tréning a pieseň na vystúpenie. Videá krokov pribúdajú postupne.</p>
-        <div class="b-sheet">
-          <div class="sheet" aria-label="Náhľad prvej strany A4">@@SHEET_P1@@</div>
-          <span class="tag">Strana 1 z @@PAGES@@</span>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -245,6 +223,8 @@ a { color: inherit; }
   @@MUSIC@@
 
   @@VIDEOS@@
+
+  @@TRAINER@@
 
   <footer class="b-foot">
     <div class="wrap">

@@ -58,10 +58,6 @@ a { color: inherit; }
   text-shadow: var(--halo) 0 0 var(--tint), calc(var(--halo) * -1) 0 0 var(--tint), 0 var(--halo) 0 var(--tint), 0 calc(var(--halo) * -1) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * -.71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * -.71) 0 var(--tint); }
 .fcard--long .fcard__name { font-size: calc(var(--cw) * .112); }
 
-/* ---------- A4 strana s 9 kartičkami (merný rozmer 210 × 297 mm, okraj 8 mm, medzera 4 mm) ---------- */
-.sheet { background: #fff; width: 330px; aspect-ratio: 210 / 297; padding: 13px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: start; box-shadow: 0 24px 48px -24px rgba(0,0,0,.45); }
-.sheet .fcard { --cw: 79px; box-shadow: none; }
-
 /* ---------- Spoločné sekcie ---------- */
 .h-site { font: 700 34px/1.1 var(--font-head); color: var(--ink); }
 .sub { color: var(--muted); font-size: 17px; margin-top: 10px; }
@@ -84,14 +80,6 @@ a { color: inherit; }
 .v-b .b-hero .wrap { padding: 56px 0 72px; }
 .v-b .b-hero .eyebrow { color: var(--brand); margin-bottom: 22px; }
 .v-b .b-hero h1 { font: 900 clamp(44px, 6.2vw, 80px) / .95 var(--font-head); text-transform: uppercase; letter-spacing: -.03em; }
-.v-b .b-hero__cta { margin-top: 30px; }
-.v-b .b-hero__row { display: grid; grid-template-columns: 1fr .8fr; gap: 48px; align-items: center; margin-top: 44px; }
-.v-b .b-hero .lead { font-size: 19px; line-height: 1.55; color: #555; max-width: 44ch; margin: 0; }
-.v-b .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-.v-b .b-sheet { position: relative; display: grid; place-items: center; padding: 12px 0; }
-.v-b .b-sheet .sheet { position: relative; transform: rotate(-3deg); transition: transform .4s ease; }
-.v-b .b-sheet .sheet:hover { transform: rotate(0deg); }
-.v-b .b-sheet .tag { position: absolute; right: 0; bottom: 6px; font: 700 11px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .v-b .b-how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .v-b .b-how .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
 .v-b .step { padding: 30px 28px 36px; border-left: 1px solid var(--line); }
@@ -140,13 +128,13 @@ a { color: inherit; }
 .music { padding: 56px 0 64px; border-top: 1px solid var(--line); }
 .music__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; margin-top: 30px; }
 .music__label { font: 700 11px/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-.dj { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.dj a { display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; align-items: center; padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .15s, padding-left .15s; }
-.dj a:hover, .dj a:focus-visible { background: var(--wash); padding-left: 10px; }
-.dj b { font: 800 17px/1.2 var(--font-head); }
-.dj a:hover b { color: var(--brand); }
-.dj span { grid-column: 1; font-size: 14px; color: var(--muted); }
-.dj i { grid-column: 2; grid-row: 1 / span 2; font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal; white-space: nowrap; }
+.linklist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.linklist a { display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; align-items: center; padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .15s, padding-left .15s; }
+.linklist a:hover, .linklist a:focus-visible { background: var(--wash); padding-left: 10px; }
+.linklist b { font: 800 17px/1.2 var(--font-head); }
+.linklist a:hover b { color: var(--brand); }
+.linklist span { grid-column: 1; font-size: 14px; color: var(--muted); }
+.linklist i { grid-column: 2; grid-row: 1 / span 2; font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal; white-space: nowrap; }
 .song { background: #1b1b1b; color: #fff; padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 4px; }
 .song .music__label { color: #999; margin-bottom: 8px; }
 .song__title { font: 900 clamp(26px, 2.6vw, 34px) / 1.05 var(--font-head); }
@@ -156,6 +144,10 @@ a { color: inherit; }
 .song .btn--ghost { color: #fff; border-color: rgba(255,255,255,.5); }
 .song .btn--ghost:hover { border-color: #fff; }
 .tuts { padding: 0 0 64px; }
+/* ---------- Tréner: kontakt ---------- */
+.trainer { padding: 0 0 72px; }
+.trainer__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+
 .tuts .h-site { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tuts .tag { font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 10px; }
 .vid-group h3 { display: flex; align-items: center; gap: 10px; margin: 34px 0 0; font: 800 18px/1 var(--font-head); text-transform: uppercase; letter-spacing: .04em; color: var(--c-x); }
@@ -173,9 +165,8 @@ a { color: inherit; }
 
 /* ---------- Responzívne ---------- */
 @media (max-width: 900px) {
-  .v-b .b-hero__row { grid-template-columns: 1fr; }
   .v-b .b-nav .meta { display: none; }
-  .draw__grid, .music__grid { grid-template-columns: 1fr; }
+  .draw__grid, .music__grid, .trainer__grid { grid-template-columns: 1fr; }
   .vid .cat { display: inline-flex; }
   .draw__board { justify-content: flex-start; }
   .v-b .b-how .wrap { grid-template-columns: 1fr; }
@@ -184,14 +175,12 @@ a { color: inherit; }
 }
 @media (max-width: 560px) {
   .v-b .b-nav nav { display: none; }
-  .sheet { width: 290px; padding: 11px; }
-  .sheet .fcard { --cw: 69px; }
   .slot { --dw: 88px; }
   .draw__board { gap: 20px; }
   .slot:not(:first-child)::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .social a, .v-b .b-sheet .sheet, .slot .flip { transition: none; }
+  .btn, .social a, .slot .flip { transition: none; }
 }
 </style>
 </head>
@@ -210,29 +199,10 @@ a { color: inherit; }
     <div class="wrap">
       <p class="eyebrow">MyDANCE · Breakdance</p>
       <h1>Kartičky, hudba,<br>videá krokov<span class="dot">.</span></h1>
-      <div class="cta-row b-hero__cta">
-        <a class="btn btn--cta" href="karticky.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stiahnuť PDF</a>
-        <a class="btn btn--ghost" href="#hudba">Hudba na tréning</a>
-      </div>
-      <div class="b-hero__row">
-        <p class="lead">Základy breakdance na 40 kartičkách, DJ mixy na tréning a pieseň na vystúpenie. Videá krokov pribúdajú postupne.</p>
-        <div class="b-sheet">
-          <div class="sheet" aria-label="Náhľad prvej strany A4"><div class="fcard" data-sil="top-rocks" data-c="blue"><span class="fcard__sil"></span><span class="fcard__name">2 step</span></div>
-<div class="fcard" data-sil="top-rocks" data-c="blue"><span class="fcard__sil"></span><span class="fcard__name">Kick out</span></div>
-<div class="fcard fcard--long" data-sil="top-rocks" data-c="blue"><span class="fcard__sil"></span><span class="fcard__name">Kick and twist</span></div>
-<div class="fcard" data-sil="top-rocks" data-c="blue"><span class="fcard__sil"></span><span class="fcard__name">Hustle step</span></div>
-<div class="fcard" data-sil="top-rocks" data-c="blue"><span class="fcard__sil"></span><span class="fcard__name">Farmer</span></div>
-<div class="fcard" data-sil="top-rocks" data-c="blue"><span class="fcard__sil"></span><span class="fcard__name">Up rock</span></div>
-<div class="fcard" data-sil="top-rocks" data-c="blue"><span class="fcard__sil"></span><span class="fcard__name">Shuffle</span></div>
-<div class="fcard" data-sil="footwork" data-c="yellow"><span class="fcard__sil"></span><span class="fcard__name">1 step</span></div>
-<div class="fcard" data-sil="footwork" data-c="yellow"><span class="fcard__sil"></span><span class="fcard__name">2 step</span></div></div>
-          <span class="tag">Strana 1 z 5</span>
-        </div>
-      </div>
     </div>
   </div>
 
-  <section class="draw" id="karticky"><div class="wrap draw__grid"><div class="draw__copy"><p class="eyebrow">Tréning</p><h2 class="h-site">Nevieš, aký set dať<span class="dot">?</span></h2><p class="sub">Tri kartičky z vybraných kategórií — môžu byť aj z tej istej — zoradené ako set: Top Rocks → Footwork → Akro → Freeze. Doma napríklad Akro vynechaj.</p><div class="draw__filters" role="group" aria-label="Kategórie, z ktorých žrebovať"><button type="button" class="chip on" data-cat="top-rocks" style="--c:var(--blue)" aria-pressed="true"><i></i>Top Rocks</button><button type="button" class="chip on" data-cat="footwork" style="--c:var(--yellow)" aria-pressed="true"><i></i>Footwork</button><button type="button" class="chip" data-cat="moves" style="--c:var(--red)" aria-pressed="false"><i></i>Akro</button><button type="button" class="chip on" data-cat="freeze" style="--c:var(--green)" aria-pressed="true"><i></i>Freeze</button></div><button type="button" class="btn btn--cta draw__btn">Vyžrebuj 3 kartičky</button></div><div class="draw__board" aria-live="polite"><div class="slot"><div class="flip"><div class="face back" aria-hidden="true"></div><div class="face front"></div></div><p class="slot__cat"></p></div><div class="slot"><div class="flip"><div class="face back" aria-hidden="true"></div><div class="face front"></div></div><p class="slot__cat"></p></div><div class="slot"><div class="flip"><div class="face back" aria-hidden="true"></div><div class="face front"></div></div><p class="slot__cat"></p></div></div></div></section>
+  <section class="draw" id="karticky"><div class="wrap draw__grid"><div class="draw__copy"><h2 class="h-site">Nevieš, aký set dať<span class="dot">?</span></h2><p class="sub">Tri kartičky z vybraných kategórií — môžu byť aj z tej istej — zoradené ako set: Top Rocks → Footwork → Akro → Freeze. Doma napríklad Akro vynechaj.</p><div class="draw__filters" role="group" aria-label="Kategórie, z ktorých žrebovať"><button type="button" class="chip on" data-cat="top-rocks" style="--c:var(--blue)" aria-pressed="true"><i></i>Top Rocks</button><button type="button" class="chip on" data-cat="footwork" style="--c:var(--yellow)" aria-pressed="true"><i></i>Footwork</button><button type="button" class="chip" data-cat="moves" style="--c:var(--red)" aria-pressed="false"><i></i>Akro</button><button type="button" class="chip on" data-cat="freeze" style="--c:var(--green)" aria-pressed="true"><i></i>Freeze</button></div><button type="button" class="btn btn--cta draw__btn">Vyžrebuj 3 kartičky</button></div><div class="draw__board" aria-live="polite"><div class="slot"><div class="flip"><div class="face back" aria-hidden="true"></div><div class="face front"></div></div><p class="slot__cat"></p></div><div class="slot"><div class="flip"><div class="face back" aria-hidden="true"></div><div class="face front"></div></div><p class="slot__cat"></p></div><div class="slot"><div class="flip"><div class="face back" aria-hidden="true"></div><div class="face front"></div></div><p class="slot__cat"></p></div></div></div></section>
 
   <section class="b-how" id="ako-na-to">
     <div class="wrap">
@@ -250,9 +220,11 @@ a { color: inherit; }
     </div>
   </div>
 
-  <section class="music" id="hudba"><div class="wrap"><h2 class="h-site">Hudba<span class="dot">.</span></h2><p class="sub">DJ mixy na tréning a pieseň na vystúpenie.</p><div class="music__grid"><div><p class="music__label">DJ na tréning</p><ul class="dj"><li><a href="https://soundcloud.com/bboyshfk" target="_blank" rel="noopener"><b>Shefak</b><span>Breaks mixy na tréning</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/edward-goose" target="_blank" rel="noopener"><b>Edward Goose</b><span>B-boy &amp; b-girl mixy</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/plashone" target="_blank" rel="noopener"><b>DJ Plash</b><span>Poľsko · Red Bull BC One, Paríž 2024</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/nobunaga" target="_blank" rel="noopener"><b>Nobunaga</b><span>IBE · World Breaking Classic</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/dj-lean-rock" target="_blank" rel="noopener"><b>DJ Lean Rock</b><span>Los Angeles · These Are the Breaks!</span><i>SoundCloud ↗</i></a></li></ul></div><div class="song"><p class="music__label">Pieseň na vystúpenie</p><p class="song__title">Squeeze Me</p><p class="song__artist">Kraak &amp; Smaak feat. Ben Westbeech</p><p class="song__meta">Plastic People · 2008 · 3:25</p><div class="song__links"><a class="btn btn--ghost" href="https://www.youtube.com/watch?v=AYeTwfyx0nw" target="_blank" rel="noopener">YouTube ↗</a><a class="btn btn--ghost" href="https://open.spotify.com/track/1qev18TlW5KOrvlvkhWFF6?si=431bdf8a92c248c9" target="_blank" rel="noopener">Spotify ↗</a></div></div></div></div></section>
+  <section class="music" id="hudba"><div class="wrap"><h2 class="h-site">Hudba<span class="dot">.</span></h2><p class="sub">DJ mixy na tréning a pieseň na vystúpenie.</p><div class="music__grid"><div><p class="music__label">DJ na tréning</p><ul class="linklist"><li><a href="https://soundcloud.com/bboyshfk" target="_blank" rel="noopener"><b>Shefak</b><span>Breaks mixy na tréning</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/edward-goose" target="_blank" rel="noopener"><b>Edward Goose</b><span>B-boy &amp; b-girl mixy</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/plashone" target="_blank" rel="noopener"><b>DJ Plash</b><span>Poľsko · Red Bull BC One, Paríž 2024</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/nobunaga" target="_blank" rel="noopener"><b>Nobunaga</b><span>IBE · World Breaking Classic</span><i>SoundCloud ↗</i></a></li><li><a href="https://soundcloud.com/dj-lean-rock" target="_blank" rel="noopener"><b>DJ Lean Rock</b><span>Los Angeles · These Are the Breaks!</span><i>SoundCloud ↗</i></a></li></ul></div><div class="song"><p class="music__label">Pieseň na vystúpenie</p><p class="song__title">Squeeze Me</p><p class="song__artist">Kraak &amp; Smaak feat. Ben Westbeech</p><p class="song__meta">Plastic People · 2008 · 3:25</p><div class="song__links"><a class="btn btn--ghost" href="https://www.youtube.com/watch?v=AYeTwfyx0nw" target="_blank" rel="noopener">YouTube ↗</a><a class="btn btn--ghost" href="https://open.spotify.com/track/1qev18TlW5KOrvlvkhWFF6?si=431bdf8a92c248c9" target="_blank" rel="noopener">Spotify ↗</a></div></div></div></div></section>
 
   <section class="tuts" id="videa"><div class="wrap"><h2 class="h-site">Videa krokov<span class="dot">.</span></h2><p class="sub">Inšpirácia pre vaše domáce tréningy.</p><div class="vid-group" style="--c:var(--blue);--c-x:var(--blue-x)"><h3><i></i>Top Rocks</h3><div class="vids"><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/001-top-rock-two-step.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/001-top-rock-two-step.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/001-top-rock-two-step.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>2 step</b><span class="cat"><i></i>Top Rocks</span></figcaption><span class="dur">0:25</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/002-top-rock-kick-out.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/002-top-rock-kick-out.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/002-top-rock-kick-out.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Kick out</b><span class="cat"><i></i>Top Rocks</span></figcaption><span class="dur">0:20</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/003-top-rock-kick-and-twist.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/003-top-rock-kick-and-twist.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/003-top-rock-kick-and-twist.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Kick and twist</b><span class="cat"><i></i>Top Rocks</span></figcaption><span class="dur">0:21</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/004-top-rock-hustle-step.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/004-top-rock-hustle-step.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/004-top-rock-hustle-step.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Hustle step</b><span class="cat"><i></i>Top Rocks</span></figcaption><span class="dur">0:20</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/005-top-rock-jumping-up-rock.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/005-top-rock-jumping-up-rock.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/005-top-rock-jumping-up-rock.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Jumping up rock</b><span class="cat"><i></i>Top Rocks</span></figcaption><span class="dur">0:16</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/006-top-rock-hitting-up-rock.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/006-top-rock-hitting-up-rock.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/006-top-rock-hitting-up-rock.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Hitting up rock</b><span class="cat"><i></i>Top Rocks</span></figcaption><span class="dur">0:14</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/007-top-rock-battle-rock.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/007-top-rock-battle-rock.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/007-top-rock-battle-rock.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Battle rock</b><span class="cat"><i></i>Top Rocks</span></figcaption><span class="dur">0:21</span></figure></div></div><div class="vid-group" style="--c:var(--yellow);--c-x:var(--yellow-x)"><h3><i></i>Footwork</h3><div class="vids"><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/008-footwork-six-step.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/008-footwork-six-step.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/008-footwork-six-step.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>6 step</b><span class="cat"><i></i>Footwork</span></figcaption><span class="dur">0:13</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/009-footwork-one-step.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/009-footwork-one-step.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/009-footwork-one-step.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>1 step</b><span class="cat"><i></i>Footwork</span></figcaption><span class="dur">0:10</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/010-footwork-three-step.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/010-footwork-three-step.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/010-footwork-three-step.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>3 step</b><span class="cat"><i></i>Footwork</span></figcaption><span class="dur">0:10</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/011-footwork-two-step.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/011-footwork-two-step.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/011-footwork-two-step.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>2 step</b><span class="cat"><i></i>Footwork</span></figcaption><span class="dur">0:17</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/012-footwork-shuffle.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/012-footwork-shuffle.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/012-footwork-shuffle.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Shuffle</b><span class="cat"><i></i>Footwork</span></figcaption><span class="dur">0:14</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/013-footwork-cc.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/013-footwork-cc.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/013-footwork-cc.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>CC</b><span class="cat"><i></i>Footwork</span></figcaption><span class="dur">0:11</span></figure><figure class="vid"><video controls preload="none" playsinline poster="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/014-footwork-octopus.jpg"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/014-footwork-octopus.av1.mp4" type="video/mp4; codecs=av01.0.08M.08"><source src="https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/014-footwork-octopus.h264.mp4" type="video/mp4; codecs=avc1.64001F,mp4a.40.2"></video><figcaption><b>Octopus</b><span class="cat"><i></i>Footwork</span></figcaption><span class="dur">0:12</span></figure></div></div></div></section>
+
+  <section class="trainer" id="trener"><div class="wrap trainer__grid"><div><h2 class="h-site">Tréner<span class="dot">.</span></h2><p class="sub">Kontaktujte ma na</p></div><ul class="linklist"><li><a href="https://www.facebook.com/eynzweydry" target="_blank" rel="noopener"><b>Facebook</b><span>facebook.com/eynzweydry</span><i>Facebook ↗</i></a></li><li><a href="https://www.instagram.com/jurajzovinec/" target="_blank" rel="noopener"><b>Instagram</b><span>@jurajzovinec</span><i>Instagram ↗</i></a></li><li><a href="mailto:juraj.zovinecc@gmail.com"><b>E-mail</b><span>juraj.zovinecc@gmail.com</span><i>Napísať ↗</i></a></li><li><a href="https://wa.me/421915859604" target="_blank" rel="noopener"><b>WhatsApp</b><span>0915 859 604</span><i>WhatsApp ↗</i></a></li></ul></div></section>
 
   <footer class="b-foot">
     <div class="wrap">

@@ -47,17 +47,6 @@ def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def fcard(name: str, sil: str, color: str) -> str:
-    long = " fcard--long" if len(name) > 13 else ""
-    return (
-        f'<div class="fcard{long}" data-sil="{sil}" data-c="{color}">'
-        f'<span class="fcard__sil"></span><span class="fcard__name">{esc(name)}</span></div>'
-    )
-
-
-# --- A4 strana 1 (rovnaké poradie ako Cards/output.pdf) ----------------------------------------
-SHEET_P1 = "\n".join(fcard(card["name"], c["id"], c["color"]) for c, card in all_cards[:PER_PAGE])
-
 # --- Vyžrebuj 3 kartičky: zo zaškrtnutých kategórií, zoradené ako set --------------------------
 DEFAULT_ON = {"top-rocks", "footwork", "freeze"}  # Akro doma nepôjde - prednastavené vypnuté
 deck = [{"name": card["name"], "cat": c["id"], "label": c["label"]} for c, card in all_cards]
@@ -77,7 +66,7 @@ def draw_html() -> str:
     order_txt = " → ".join(c["label"] for c in cats_web)
     return (
         f'<section class="draw" id="karticky"><div class="wrap draw__grid"><div class="draw__copy">'
-        f'<p class="eyebrow">Tréning</p><h2 class="h-site">Nevieš, aký set dať<span class="dot">?</span></h2>'
+        f'<h2 class="h-site">Nevieš, aký set dať<span class="dot">?</span></h2>'
         f'<p class="sub">Tri kartičky z vybraných kategórií — môžu byť aj z tej istej — zoradené ako set: {esc(order_txt)}. Doma napríklad Akro vynechaj.</p>'
         f'<div class="draw__filters" role="group" aria-label="Kategórie, z ktorých žrebovať">{chips}</div>'
         f'<button type="button" class="btn btn--cta draw__btn">Vyžrebuj 3 kartičky</button></div>'
@@ -115,7 +104,7 @@ def music_html() -> str:
     return (
         f'<section class="music" id="hudba"><div class="wrap">'
         f'<h2 class="h-site">Hudba<span class="dot">.</span></h2><p class="sub">DJ mixy na tréning a pieseň na vystúpenie.</p>'
-        f'<div class="music__grid"><div><p class="music__label">DJ na tréning</p><ul class="dj">{rows}</ul></div>'
+        f'<div class="music__grid"><div><p class="music__label">DJ na tréning</p><ul class="linklist">{rows}</ul></div>'
         f'<div class="song"><p class="music__label">Pieseň na vystúpenie</p><p class="song__title">{esc(SONG["title"])}</p>'
         f'<p class="song__artist">{esc(SONG["artist"])}</p><p class="song__meta">{esc(SONG["meta"])}</p>'
         f'<div class="song__links">{links}</div></div></div></div></section>'
@@ -168,16 +157,37 @@ def videos_html() -> str:
     return head + "</h2>" + sub + "".join(parts) + "</div></section>"
 
 
+# --- Tréner: kontakt -------------------------------------------------------------------------
+CONTACTS = [
+    ("Facebook", "facebook.com/eynzweydry", "https://www.facebook.com/eynzweydry", "Facebook ↗", True),
+    ("Instagram", "@jurajzovinec", "https://www.instagram.com/jurajzovinec/", "Instagram ↗", True),
+    ("E-mail", "juraj.zovinecc@gmail.com", "mailto:juraj.zovinecc@gmail.com", "Napísať ↗", False),
+    ("WhatsApp", "0915 859 604", "https://wa.me/421915859604", "WhatsApp ↗", True),
+]
+
+
+def trainer_html() -> str:
+    rows = "".join(
+        '<li><a href="{}"{}><b>{}</b><span>{}</span><i>{}</i></a></li>'.format(
+            href, ' target="_blank" rel="noopener"' if ext else "", esc(label), esc(note), tag)
+        for label, note, href, tag, ext in CONTACTS
+    )
+    return (
+        '<section class="trainer" id="trener"><div class="wrap trainer__grid">'
+        '<div><h2 class="h-site">Tréner<span class="dot">.</span></h2><p class="sub">Kontaktujte ma na</p></div>'
+        f'<ul class="linklist">{rows}</ul></div></section>'
+    )
+
+
 # --- spojenie -------------------------------------------------------------------------------------
 html = (HERE / "template.html").read_text(encoding="utf-8")
 rep = {
     "@@SIL_CSS@@": sil_css,
-    "@@TOTAL@@": str(total),
     "@@PAGES@@": str(pages),
-    "@@SHEET_P1@@": SHEET_P1,
     "@@DRAW@@": draw_html(),
     "@@MUSIC@@": music_html(),
     "@@VIDEOS@@": videos_html(),
+    "@@TRAINER@@": trainer_html(),
     "@@DECK_JSON@@": DECK_JSON,
     "@@YEAR@@": str(datetime.date.today().year),
 }
