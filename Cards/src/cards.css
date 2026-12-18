@@ -1,0 +1,112 @@
+/* Predvolené hodnoty – render.ts ich prepíše z config.ts (CARD, PAGE, layout()). */
+:root {
+  --card-w: 50mm;
+  --card-h: 90mm;
+  --gap: 4mm;
+  --cols: 3;
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --page-m: 8mm;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #111827;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Jedna A4 strana. V tlači výšku neriešime – @page margin + break-before stránkujú. */
+.page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: var(--gap);
+  width: calc(var(--cols) * var(--card-w) + (var(--cols) - 1) * var(--gap));
+  margin: 0 auto;
+}
+.page + .page {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Karta – farby prichádzajú inline z config.ts cez --bg/--tint/--text.
+   Celá karta je jediný flex kontajner, takže názov sedí presne v strede (zvislo aj vodorovne). */
+.card {
+  --bg: #9ca3af;
+  --tint: #f3f4f6;
+  --text: #374151;
+  --sil-o: 0.32;
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3mm;
+  text-align: center;
+  background: var(--tint);
+  border: 1mm solid var(--bg);
+  border-radius: 3mm;
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+/* Silueta kategórie – veľká vodotlač na celej karte, za názvom.
+   PNG z Cards/silhouettes prichádza z render.ts už orezaný a prefarbený vo farbe kategórie;
+   tu len veľkosť a priehľadnosť. */
+.card__silhouette {
+  position: absolute;
+  left: 1.5mm;
+  top: 2mm;
+  width: calc(100% - 3mm);
+  height: calc(100% - 4mm);
+  object-fit: contain;
+  object-position: center;
+  opacity: var(--sil-o);
+  pointer-events: none;
+}
+
+/* Okolo písmen obrys vo farbe podkladu, aby bol text čitateľný aj cez siluetu.
+   8 tieňov s nulovým blur-om okolo písmen: tie idú do PDF ako ďalšie kreslenie textu (vektor).
+   text-shadow S blur-om sa v PDF (Preview) rozsype do bielych obdĺžnikov a -webkit-text-stroke
+   tam zase robí hranaté bloky (nepoužije round join) – preto ani jedno.
+   position: relative drží názov nad absolútne pozicionovanou siluetou (poradie v DOM). */
+.card__name {
+  --halo: 0.8mm;
+  position: relative;
+  margin: 0;
+  font-size: 19pt;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-shadow:
+    var(--halo) 0 0 var(--tint),
+    calc(var(--halo) * -1) 0 0 var(--tint),
+    0 var(--halo) 0 var(--tint),
+    0 calc(var(--halo) * -1) 0 var(--tint),
+    calc(var(--halo) * 0.71) calc(var(--halo) * 0.71) 0 var(--tint),
+    calc(var(--halo) * -0.71) calc(var(--halo) * 0.71) 0 var(--tint),
+    calc(var(--halo) * 0.71) calc(var(--halo) * -0.71) 0 var(--tint),
+    calc(var(--halo) * -0.71) calc(var(--halo) * -0.71) 0 var(--tint);
+}
+.card__name--long { font-size: 16pt; }
+.card__name--xlong { font-size: 13pt; }
+
+/* Náhľad v prehliadači (output.html / output.png): strana s okrajom na šedom podklade. */
+@media screen {
+  body { background: #e5e7eb; padding: 6mm; }
+  .page {
+    width: var(--page-w);
+    height: var(--page-h);
+    padding: var(--page-m);
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+  .page + .page { margin-top: 6mm; }
+}

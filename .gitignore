@@ -1,0 +1,23 @@
+# originály videí (83 MB) - web-ready verzie sú na Cloudflare R2
+Video/src/
+
+# credentials pre R2 (Video/upload_r2.py ich číta odtiaľ)
+.env
+
+# symlink do súkromného Obsidian vaultu (Breakdance/Basics.md) - nie súčasť repozitára
+Breakdance
+
+# lokálne nastavenia nástrojov
+.claude/settings.local.json
+
+# build artefakty kartičiek (regenerovateľné: cd Cards && npm run cards)
+Cards/output.html
+Cards/output.png
+Cards/output.pdf
+Cards/node_modules/
+
+# web-ready videá sú na R2; v repozitári zostáva len manifest.json pre build
+web/public/video/*.mp4
+web/public/video/*.jpg
+
+.DS_Store

@@ -1,0 +1,411 @@
+{
+ "generated": "2026-12-18T22:02:48",
+ "videos": [
+  {
+   "slug": "001-top-rock-two-step",
+   "title": "2 step",
+   "category": {
+    "id": "top-rocks",
+    "label": "Top Rocks",
+    "color": "blue"
+   },
+   "duration": 24.53,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "001-top-rock-two-step.jpg",
+   "sources": {
+    "h264": {
+     "file": "001-top-rock-two-step.h264.mp4",
+     "size": 2890243,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "001-top-rock-two-step.av1.mp4",
+     "size": 2476773,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 28197191
+  },
+  {
+   "slug": "002-top-rock-kick-out",
+   "title": "Kick out",
+   "category": {
+    "id": "top-rocks",
+    "label": "Top Rocks",
+    "color": "blue"
+   },
+   "duration": 20.2,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "002-top-rock-kick-out.jpg",
+   "sources": {
+    "h264": {
+     "file": "002-top-rock-kick-out.h264.mp4",
+     "size": 2463125,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "002-top-rock-kick-out.av1.mp4",
+     "size": 1819888,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 5761134
+  },
+  {
+   "slug": "003-top-rock-kick-and-twist",
+   "title": "Kick and twist",
+   "category": {
+    "id": "top-rocks",
+    "label": "Top Rocks",
+    "color": "blue"
+   },
+   "duration": 21.13,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "003-top-rock-kick-and-twist.jpg",
+   "sources": {
+    "h264": {
+     "file": "003-top-rock-kick-and-twist.h264.mp4",
+     "size": 2610243,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "003-top-rock-kick-and-twist.av1.mp4",
+     "size": 2079773,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 6079421
+  },
+  {
+   "slug": "004-top-rock-hustle-step",
+   "title": "Hustle step",
+   "category": {
+    "id": "top-rocks",
+    "label": "Top Rocks",
+    "color": "blue"
+   },
+   "duration": 19.6,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "004-top-rock-hustle-step.jpg",
+   "sources": {
+    "h264": {
+     "file": "004-top-rock-hustle-step.h264.mp4",
+     "size": 2585310,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "004-top-rock-hustle-step.av1.mp4",
+     "size": 2057782,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 5621869
+  },
+  {
+   "slug": "005-top-rock-jumping-up-rock",
+   "title": "Jumping up rock",
+   "category": {
+    "id": "top-rocks",
+    "label": "Top Rocks",
+    "color": "blue"
+   },
+   "duration": 15.77,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "005-top-rock-jumping-up-rock.jpg",
+   "sources": {
+    "h264": {
+     "file": "005-top-rock-jumping-up-rock.h264.mp4",
+     "size": 1843194,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "005-top-rock-jumping-up-rock.av1.mp4",
+     "size": 1431663,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 4527466
+  },
+  {
+   "slug": "006-top-rock-hitting-up-rock",
+   "title": "Hitting up rock",
+   "category": {
+    "id": "top-rocks",
+    "label": "Top Rocks",
+    "color": "blue"
+   },
+   "duration": 14.43,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "006-top-rock-hitting-up-rock.jpg",
+   "sources": {
+    "h264": {
+     "file": "006-top-rock-hitting-up-rock.h264.mp4",
+     "size": 1616175,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "006-top-rock-hitting-up-rock.av1.mp4",
+     "size": 1289693,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 4137603
+  },
+  {
+   "slug": "007-top-rock-battle-rock",
+   "title": "Battle rock",
+   "category": {
+    "id": "top-rocks",
+    "label": "Top Rocks",
+    "color": "blue"
+   },
+   "duration": 21.43,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "007-top-rock-battle-rock.jpg",
+   "sources": {
+    "h264": {
+     "file": "007-top-rock-battle-rock.h264.mp4",
+     "size": 2877381,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "007-top-rock-battle-rock.av1.mp4",
+     "size": 2105074,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 6131152
+  },
+  {
+   "slug": "008-footwork-six-step",
+   "title": "6 step",
+   "category": {
+    "id": "footwork",
+    "label": "Footwork",
+    "color": "yellow"
+   },
+   "duration": 12.6,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "008-footwork-six-step.jpg",
+   "sources": {
+    "h264": {
+     "file": "008-footwork-six-step.h264.mp4",
+     "size": 1939455,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "008-footwork-six-step.av1.mp4",
+     "size": 1282824,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 3638271
+  },
+  {
+   "slug": "009-footwork-one-step",
+   "title": "1 step",
+   "category": {
+    "id": "footwork",
+    "label": "Footwork",
+    "color": "yellow"
+   },
+   "duration": 9.93,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "009-footwork-one-step.jpg",
+   "sources": {
+    "h264": {
+     "file": "009-footwork-one-step.h264.mp4",
+     "size": 724585,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "009-footwork-one-step.av1.mp4",
+     "size": 529456,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 2369048
+  },
+  {
+   "slug": "010-footwork-three-step",
+   "title": "3 step",
+   "category": {
+    "id": "footwork",
+    "label": "Footwork",
+    "color": "yellow"
+   },
+   "duration": 10.0,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "010-footwork-three-step.jpg",
+   "sources": {
+    "h264": {
+     "file": "010-footwork-three-step.h264.mp4",
+     "size": 885857,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "010-footwork-three-step.av1.mp4",
+     "size": 637097,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 2721720
+  },
+  {
+   "slug": "011-footwork-two-step",
+   "title": "2 step",
+   "category": {
+    "id": "footwork",
+    "label": "Footwork",
+    "color": "yellow"
+   },
+   "duration": 16.97,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "011-footwork-two-step.jpg",
+   "sources": {
+    "h264": {
+     "file": "011-footwork-two-step.h264.mp4",
+     "size": 1418673,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "011-footwork-two-step.av1.mp4",
+     "size": 1009109,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 4675156
+  },
+  {
+   "slug": "012-footwork-shuffle",
+   "title": "Shuffle",
+   "category": {
+    "id": "footwork",
+    "label": "Footwork",
+    "color": "yellow"
+   },
+   "duration": 14.17,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "012-footwork-shuffle.jpg",
+   "sources": {
+    "h264": {
+     "file": "012-footwork-shuffle.h264.mp4",
+     "size": 1207485,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "012-footwork-shuffle.av1.mp4",
+     "size": 876820,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 3941033
+  },
+  {
+   "slug": "013-footwork-cc",
+   "title": "CC",
+   "category": {
+    "id": "footwork",
+    "label": "Footwork",
+    "color": "yellow"
+   },
+   "duration": 11.03,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "013-footwork-cc.jpg",
+   "sources": {
+    "h264": {
+     "file": "013-footwork-cc.h264.mp4",
+     "size": 875750,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "013-footwork-cc.av1.mp4",
+     "size": 681724,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 2560466
+  },
+  {
+   "slug": "014-footwork-octopus",
+   "title": "Octopus",
+   "category": {
+    "id": "footwork",
+    "label": "Footwork",
+    "color": "yellow"
+   },
+   "duration": 11.67,
+   "width": 720,
+   "height": 1280,
+   "portrait": true,
+   "poster": "014-footwork-octopus.jpg",
+   "sources": {
+    "h264": {
+     "file": "014-footwork-octopus.h264.mp4",
+     "size": 977530,
+     "width": 720,
+     "height": 1280
+    },
+    "av1": {
+     "file": "014-footwork-octopus.av1.mp4",
+     "size": 749281,
+     "width": 720,
+     "height": 1280
+    }
+   },
+   "sourceSize": 2998143
+  }
+ ]
+}

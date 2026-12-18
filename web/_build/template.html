@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyDANCE · Kartičky, hudba a videá krokov pre breakdance</title>
+<meta name="description" content="Tlačiteľné kartičky základov breakdance, DJ mixy na tréning a videá krokov. 40 kartičiek vo štyroch farbách na vystrihnutie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokeny: fonty a farby z mydance.sk + paleta kartičiek z Cards/src/config.ts ---------- */
+:root {
+  --font-body: "Questrial", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-head: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ink: #333; --muted: #777; --line: #e3e3e3; --wash: #e9e9e9;
+  --brand: #cc0000; --brand-deep: #9b1b1b; --brand-cta: #f00000;
+  --blue: #1d4ed8;  --blue-t: #dbeafe;  --blue-x: #1e3a8a;
+  --yellow: #eab308; --yellow-t: #fef3c7; --yellow-x: #854d0e;
+  --green: #16a34a; --green-t: #dcfce7; --green-x: #14532d;
+  --red: #dc2626;   --red-t: #fee2e2;   --red-x: #7f1d1d;
+  @@SIL_CSS@@
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font-body); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.dot { color: var(--brand); }
+.eyebrow { font: 700 12px/1 var(--font-head); letter-spacing: .22em; text-transform: uppercase; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 13px/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; padding: 16px 24px; border-radius: 4px; text-decoration: none; cursor: pointer; border: 0; transition: transform .15s ease, box-shadow .15s ease; }
+.btn svg { width: 16px; height: 16px; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -10px rgba(0,0,0,.45); }
+.btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.btn--cta { background: var(--brand-cta); color: #fff; }
+.btn--ink { background: var(--brand-cta); color: #111; }
+.btn--ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); padding: 14px 22px; }
+.btn--yellow { background: var(--yellow); color: #1a1a1a; }
+
+.wordmark { font: 800 20px/1 var(--font-head); letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.wordmark b { color: var(--brand); font-weight: 800; }
+
+/* ---------- Kartička: rovnaká geometria a farby ako Cards/src/cards.css (50 × 90 mm, rám 1 mm, polomer 3 mm) ---------- */
+.fcard { --bg: var(--blue); --tint: var(--blue-t); --text: var(--blue-x); --sil-o: .32; --cw: 96px;
+  position: relative; flex: none; width: var(--cw); aspect-ratio: 5 / 9; border-radius: calc(var(--cw) * .06); border: max(1.5px, calc(var(--cw) * .022)) solid var(--bg); background: var(--tint); display: flex; align-items: center; justify-content: center; padding: 8% 6%; box-shadow: 0 14px 30px -16px rgba(0,0,0,.45); }
+.fcard[data-c="yellow"] { --bg: var(--yellow); --tint: var(--yellow-t); --text: var(--yellow-x); --sil-o: .6; }
+.fcard[data-c="green"]  { --bg: var(--green);  --tint: var(--green-t);  --text: var(--green-x); }
+.fcard[data-c="red"]    { --bg: var(--red);    --tint: var(--red-t);    --text: var(--red-x); }
+.fcard[data-sil="top-rocks"] { --sil: var(--sil-top-rocks); }
+.fcard[data-sil="footwork"]  { --sil: var(--sil-footwork); }
+.fcard[data-sil="freeze"]    { --sil: var(--sil-freeze); }
+.fcard[data-sil="moves"]     { --sil: var(--sil-moves); }
+.fcard__sil { position: absolute; inset: 4% 3%; background: var(--bg); opacity: var(--sil-o); -webkit-mask: var(--sil) center / contain no-repeat; mask: var(--sil) center / contain no-repeat; pointer-events: none; }
+.fcard__name { position: relative; display: block; font-family: var(--font-head); font-weight: 800; font-size: calc(var(--cw) * .135); line-height: 1.1; color: var(--text); text-align: center; overflow-wrap: break-word; --halo: calc(var(--cw) * .017);
+  text-shadow: var(--halo) 0 0 var(--tint), calc(var(--halo) * -1) 0 0 var(--tint), 0 var(--halo) 0 var(--tint), 0 calc(var(--halo) * -1) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * -.71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * -.71) 0 var(--tint); }
+.fcard--long .fcard__name { font-size: calc(var(--cw) * .112); }
+
+/* ---------- A4 strana s 9 kartičkami (merný rozmer 210 × 297 mm, okraj 8 mm, medzera 4 mm) ---------- */
+.sheet { background: #fff; width: 330px; aspect-ratio: 210 / 297; padding: 13px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: start; box-shadow: 0 24px 48px -24px rgba(0,0,0,.45); }
+.sheet .fcard { --cw: 79px; box-shadow: none; }
+
+/* ---------- Spoločné sekcie ---------- */
+.h-site { font: 700 34px/1.1 var(--font-head); color: var(--ink); }
+.sub { color: var(--muted); font-size: 17px; margin-top: 10px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+.steps b { font: 900 42px/1 var(--font-head); color: var(--brand); }
+.steps h3 { font: 800 16px/1.2 var(--font-head); margin: 4px 0 6px; }
+.steps p { color: #555; line-height: 1.5; }
+.social { display: flex; gap: 10px; }
+.social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; text-decoration: none; transition: transform .15s ease; }
+.social a:hover { transform: translateY(-2px); }
+.social svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ---------- Základný vzhľad (vzniklo z variantu „Kartičky sú hrdina“) ---------- */
+.v-b .b-nav .wrap { display: flex; align-items: center; height: 64px; gap: 32px; border-bottom: 1px solid var(--line); }
+.v-b .b-nav nav { display: flex; gap: 26px; margin-left: auto; font: 700 12px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
+.v-b .b-nav nav a { text-decoration: none; }
+.v-b .b-nav nav a:hover { color: var(--brand); }
+.v-b .b-nav .meta { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.v-b .b-hero .wrap { padding: 56px 0 72px; }
+.v-b .b-hero .eyebrow { color: var(--brand); margin-bottom: 22px; }
+.v-b .b-hero h1 { font: 900 clamp(44px, 6.2vw, 80px) / .95 var(--font-head); text-transform: uppercase; letter-spacing: -.03em; }
+.v-b .b-hero__cta { margin-top: 30px; }
+.v-b .b-hero__row { display: grid; grid-template-columns: 1fr .8fr; gap: 48px; align-items: center; margin-top: 44px; }
+.v-b .b-hero .lead { font-size: 19px; line-height: 1.55; color: #555; max-width: 44ch; margin: 0; }
+.v-b .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.v-b .b-sheet { position: relative; display: grid; place-items: center; padding: 12px 0; }
+.v-b .b-sheet .sheet { position: relative; transform: rotate(-3deg); transition: transform .4s ease; }
+.v-b .b-sheet .sheet:hover { transform: rotate(0deg); }
+.v-b .b-sheet .tag { position: absolute; right: 0; bottom: 6px; font: 700 11px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.v-b .b-how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.v-b .b-how .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.v-b .step { padding: 30px 28px 36px; border-left: 1px solid var(--line); }
+.v-b .step:first-child { border-left: 0; padding-left: 0; }
+.v-b .step b { display: block; font: 900 12px/1 var(--font-head); letter-spacing: .14em; color: var(--brand); margin-bottom: 16px; }
+.v-b .step h3 { font: 800 18px/1.2 var(--font-head); margin-bottom: 8px; }
+.v-b .step p { color: #555; line-height: 1.5; font-size: 15px; }
+.v-b .b-close { background: #1b1b1b; color: #fff; padding: 56px 0; }
+.v-b .b-close .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.v-b .b-close h2 { font: 400 clamp(28px, 3.6vw, 40px) / 1.1 var(--font-body); text-wrap: balance; }
+.v-b .b-close p { color: #aaa; margin-top: 8px; }
+.v-b .b-foot { padding: 28px 0; color: var(--muted); font-size: 13px; }
+.v-b .b-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.v-b .social a { background: #eee; color: #333; }
+
+/* ---------- Vyžrebuj 3 kartičky: zo zaškrtnutých kategórií, zoradené ako set ---------- */
+.draw { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+.draw__grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+.draw__filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.draw__btn { margin-top: 22px; }
+.draw__btn:disabled { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
+.chip { display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1 var(--font-head); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: #fff; border: 1.5px solid #d6d6d6; border-radius: 999px; padding: 9px 13px; cursor: pointer; transition: background .15s, border-color .15s, color .15s, opacity .15s; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.chip:not(.on) { opacity: .62; }
+.chip:not(.on) i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--c); }
+.chip:hover { border-color: var(--ink); opacity: 1; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.draw__board { display: flex; gap: 28px; justify-content: center; padding: 10px 0 0; }
+.slot { --dw: 120px; position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.slot:not(:first-child)::before { content: "→"; position: absolute; left: -20px; top: 44%; font: 700 14px/1 var(--font-head); color: #b8b8b8; }
+.slot .flip { --cw: var(--dw); position: relative; width: var(--dw); aspect-ratio: 5 / 9; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+.slot:nth-child(1) .flip { rotate: -3deg; }
+.slot:nth-child(3) .flip { rotate: 3deg; }
+.slot .flip.flipped { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: calc(var(--dw) * .06); }
+.face.back { background: var(--brand-deep) repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 5px, rgba(255,255,255,.035) 5px 14px); border: calc(var(--dw) * .03) solid #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.25), 0 18px 36px -18px rgba(0,0,0,.5); display: grid; place-items: center; }
+.face.back::after { content: "MyDANCE"; font: 800 calc(var(--dw) * .13) / 1 var(--font-head); letter-spacing: .08em; color: rgba(255,255,255,.9); text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.face.front { transform: rotateY(180deg); }
+.face.front .fcard { --cw: var(--dw); }
+.slot__cat { display: inline-flex; align-items: center; gap: 8px; min-height: 11px; margin: 0; font: 700 11px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--c-x, var(--muted)); }
+.slot__cat i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, transparent); }
+.v-b .draw { padding-top: 48px; }
+
+/* ---------- Hudba: DJ na tréning + pieseň na vystúpenie ---------- */
+.music { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+.music__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: start; margin-top: 30px; }
+.music__label { font: 700 11px/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.dj { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.dj a { display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; align-items: center; padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: background .15s, padding-left .15s; }
+.dj a:hover, .dj a:focus-visible { background: var(--wash); padding-left: 10px; }
+.dj b { font: 800 17px/1.2 var(--font-head); }
+.dj a:hover b { color: var(--brand); }
+.dj span { grid-column: 1; font-size: 14px; color: var(--muted); }
+.dj i { grid-column: 2; grid-row: 1 / span 2; font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal; white-space: nowrap; }
+.song { background: #1b1b1b; color: #fff; padding: 28px 28px 26px; display: flex; flex-direction: column; gap: 4px; }
+.song .music__label { color: #999; margin-bottom: 8px; }
+.song__title { font: 900 clamp(26px, 2.6vw, 34px) / 1.05 var(--font-head); }
+.song__artist { font-size: 16px; color: #d4d4d4; }
+.song__meta { font-size: 13px; color: #8a8a8a; margin-top: 6px; }
+.song__links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.song .btn--ghost { color: #fff; border-color: rgba(255,255,255,.5); }
+.song .btn--ghost:hover { border-color: #fff; }
+.tuts { padding: 0 0 64px; }
+.tuts .h-site { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.tuts .tag { font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.vid-group h3 { display: flex; align-items: center; gap: 10px; margin: 34px 0 0; font: 800 18px/1 var(--font-head); text-transform: uppercase; letter-spacing: .04em; color: var(--c-x); }
+.vid-group h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; margin-top: 18px; }
+.vid { position: relative; margin: 0; }
+.vid video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #111; border-radius: 4px; object-fit: contain; }
+.vid figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.vid figcaption b { font: 800 15px/1.2 var(--font-head); }
+.vid .cat { display: none; align-items: center; gap: 6px; font: 700 10px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--c-x); white-space: nowrap; }
+.vid .cat i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.vid .dur { position: absolute; right: 8px; top: 8px; padding: 3px 6px; border-radius: 3px; background: rgba(0,0,0,.65); color: #fff; font: 700 11px/1 var(--font-head); letter-spacing: .04em; pointer-events: none; }
+.tuts .sub { max-width: 60ch; }
+.v-b .music { border-top: 0; }
+
+/* ---------- Responzívne ---------- */
+@media (max-width: 900px) {
+  .v-b .b-hero__row { grid-template-columns: 1fr; }
+  .v-b .b-nav .meta { display: none; }
+  .draw__grid, .music__grid { grid-template-columns: 1fr; }
+  .vid .cat { display: inline-flex; }
+  .draw__board { justify-content: flex-start; }
+  .v-b .b-how .wrap { grid-template-columns: 1fr; }
+  .v-b .step { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .v-b .step:first-child { border-top: 0; }
+}
+@media (max-width: 560px) {
+  .v-b .b-nav nav { display: none; }
+  .sheet { width: 290px; padding: 11px; }
+  .sheet .fcard { --cw: 69px; }
+  .slot { --dw: 88px; }
+  .draw__board { gap: 20px; }
+  .slot:not(:first-child)::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .social a, .v-b .b-sheet .sheet, .slot .flip { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="v-b">
+  <header class="b-nav">
+    <div class="wrap">
+      <a class="wordmark" href="#">My<b>DANCE</b></a>
+      <nav><a href="#karticky">Kartičky</a><a href="#hudba">Hudba</a><a href="#videa">Videa krokov</a></nav>
+      <span class="meta">PDF · @@PAGES@@ strán A4</span>
+    </div>
+  </header>
+
+  <div class="b-hero">
+    <div class="wrap">
+      <p class="eyebrow">MyDANCE · Breakdance</p>
+      <h1>Kartičky, hudba,<br>videá krokov<span class="dot">.</span></h1>
+      <div class="cta-row b-hero__cta">
+        <a class="btn btn--cta" href="karticky.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stiahnuť PDF</a>
+        <a class="btn btn--ghost" href="#hudba">Hudba na tréning</a>
+      </div>
+      <div class="b-hero__row">
+        <p class="lead">Základy breakdance na @@TOTAL@@ kartičkách, DJ mixy na tréning a pieseň na vystúpenie. Videá krokov pribúdajú postupne.</p>
+        <div class="b-sheet">
+          <div class="sheet" aria-label="Náhľad prvej strany A4">@@SHEET_P1@@</div>
+          <span class="tag">Strana 1 z @@PAGES@@</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @@DRAW@@
+
+  <section class="b-how" id="ako-na-to">
+    <div class="wrap">
+      <div class="step"><b>Krok 01</b><h3>Stiahni PDF</h3><p>@@PAGES@@ strán A4, 9 kartičiek na stranu, farby presne podľa kategórie.</p></div>
+      <div class="step"><b>Krok 02</b><h3>Vytlač a vystrihni</h3><p>Vytlač na hrubší papier a vystrihni pozdĺž farebného okraja — 9 × 5 cm na kartičku.</p></div>
+      <div class="step"><b>Krok 03</b><h3>Trénuj</h3><p>Jedna farba naraz, alebo vyžrebovaný set. Kartičky sa zmestia do vrecka.</p></div>
+      <div class="step"><b>Krok 04</b><h3>Poznač si</h3><p>Popíš si na kartičku, ako sa ti trik robí lepšie, a poznač si aj svoje variácie.</p></div>
+    </div>
+  </section>
+
+  <div class="b-close">
+    <div class="wrap">
+      <div><h2>Pripravený na tréning?</h2><p>Stiahni, vytlač, vystrihni. Zvyšok je tanec.</p></div>
+      <a class="btn btn--cta" href="karticky.pdf" download>Stiahnuť kartičky (PDF)</a>
+    </div>
+  </div>
+
+  @@MUSIC@@
+
+  @@VIDEOS@@
+
+  <footer class="b-foot">
+    <div class="wrap">
+      <a class="wordmark" href="#">My<b>DANCE</b></a>
+      <span>© @@YEAR@@ · stegousaurus s.r.o.</span>
+      <div class="social">
+        <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.6l.5-3.2h-3.1V8.6c0-.9.4-1.6 1.7-1.6h1.5V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.6H7.5V14h2.8v7h3.2z"/></svg></a>
+        <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.5c-2.6 0-2.9 0-4 .1-1 0-1.7.2-2.3.4a4.7 4.7 0 0 0-2.7 2.7c-.2.6-.4 1.3-.4 2.3-.1 1.1-.1 1.4-.1 4s0 2.9.1 4c0 1 .2 1.7.4 2.3a4.7 4.7 0 0 0 2.7 2.7c.6.2 1.3.4 2.3.4 1.1.1 1.4.1 4 .1s2.9 0 4-.1c1 0 1.7-.2 2.3-.4a4.7 4.7 0 0 0 2.7-2.7c.2-.6.4-1.3.4-2.3.1-1.1.1-1.4.1-4s0-2.9-.1-4c0-1-.2-1.7-.4-2.3a4.7 4.7 0 0 0-2.7-2.7c-.6-.2-1.3-.4-2.3-.4-1.1-.1-1.4-.1-4-.1zm0 1.8c2.6 0 2.9 0 3.9.1.9 0 1.4.2 1.8.3.4.2.8.4 1.1.7.3.3.5.7.7 1.1.1.4.3.9.3 1.8.1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c0 .9-.2 1.4-.3 1.8a3 3 0 0 1-.7 1.1 3 3 0 0 1-1.1.7c-.4.1-.9.3-1.8.3-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-.9 0-1.4-.2-1.8-.3a3 3 0 0 1-1.1-.7 3 3 0 0 1-.7-1.1c-.1-.4-.3-.9-.3-1.8-.1-1-.1-1.3-.1-3.9s0-2.9.1-3.9c0-.9.2-1.4.3-1.8.2-.4.4-.8.7-1.1.3-.3.7-.5 1.1-.7.4-.1.9-.3 1.8-.3 1-.1 1.3-.1 3.9-.1zm0 3.1a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.9-7.8a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0z"/></svg></a>
+        <a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 12s0-3.4-.4-5c-.3-.9-1-1.6-1.9-1.8C17.9 4.7 12 4.7 12 4.7s-5.9 0-7.7.5c-.9.2-1.6.9-1.9 1.8C2 8.6 2 12 2 12s0 3.4.4 5c.3.9 1 1.6 1.9 1.8 1.8.5 7.7.5 7.7.5s5.9 0 7.7-.5c.9-.2 1.6-.9 1.9-1.8.4-1.6.4-5 .4-5zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="deck">@@DECK_JSON@@</script>
+<script>
+/* ---- Vyžrebuj 3 kartičky: zo zaškrtnutých kategórií (môžu byť z tej istej), zoradené ako set ---- */
+(function () {
+  var deckEl = document.getElementById('deck');
+  if (!deckEl) return;
+  var deck = JSON.parse(deckEl.textContent);
+  var ORDER = ['top-rocks', 'footwork', 'moves', 'freeze'];
+  var CAT_COLOR = { 'top-rocks': 'blue', 'footwork': 'yellow', 'freeze': 'green', 'moves': 'red' };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fcardHtml(c) {
+    var col = CAT_COLOR[c.cat], long = c.name.length > 13 ? ' fcard--long' : '';
+    return '<div class="fcard' + long + '" data-sil="' + c.cat + '" data-c="' + col + '"><span class="fcard__sil"></span><span class="fcard__name">' + esc(c.name) + '</span></div>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.draw'), function (sec) {
+    var last = '', timer = null, enabled = [];
+    var btn = sec.querySelector('.draw__btn');
+    var chips = Array.prototype.slice.call(sec.querySelectorAll('.chip'));
+    var slots = Array.prototype.slice.call(sec.querySelectorAll('.slot'));
+    function sync() {
+      enabled = chips.filter(function (c) { return c.classList.contains('on'); }).map(function (c) { return c.dataset.cat; });
+      btn.disabled = enabled.length === 0;
+    }
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        ch.classList.toggle('on');
+        ch.setAttribute('aria-pressed', ch.classList.contains('on') ? 'true' : 'false');
+        sync();
+      });
+    });
+    sync();
+    btn.addEventListener('click', function () {
+      var pool = deck.filter(function (c) { return enabled.indexOf(c.cat) >= 0; });
+      var n = Math.min(3, pool.length), pick = [], key, guard = 0;
+      do {
+        pick = [];
+        while (pick.length < n) {
+          var c = pool[Math.floor(Math.random() * pool.length)];
+          if (pick.indexOf(c) < 0) pick.push(c);
+        }
+        key = pick.map(function (c) { return c.name; }).sort().join('|');
+      } while (key === last && pool.length > n && guard++ < 20);
+      last = key;
+      pick.sort(function (a, b) { return ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat); });
+      btn.disabled = true;
+      slots.forEach(function (s) { s.querySelector('.flip').classList.remove('flipped'); s.querySelector('.slot__cat').textContent = ''; });
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        slots.forEach(function (s, i) {
+          var c = pick[i];
+          if (!c) return;
+          var col = CAT_COLOR[c.cat];
+          s.querySelector('.front').innerHTML = fcardHtml(c);
+          var cap = s.querySelector('.slot__cat');
+          cap.innerHTML = '<i></i>' + esc(c.label);
+          cap.style.setProperty('--c', 'var(--' + col + ')');
+          cap.style.setProperty('--c-x', 'var(--' + col + '-x)');
+          setTimeout(function () {
+            s.querySelector('.flip').classList.add('flipped');
+            if (i === pick.length - 1) btn.disabled = enabled.length === 0;
+          }, reduce ? 0 : 140 + i * 150);
+        });
+      }, reduce ? 0 : 360);
+    });
+  });
+})();
+</script>
+</body>
+</html>

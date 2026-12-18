@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "source": "../Breakdance/Basics.md",
+  "categories": [
+    {
+      "id": "top-rocks",
+      "name": "Top rocks",
+      "label": "Top Rocks",
+      "color": "blue",
+      "cards": [
+        {
+          "id": "top-rocks/2-step",
+          "name": "2 step",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": [
+            {
+              "name": "jump and shield",
+              "translation": null,
+              "link": null,
+              "starred": false
+            },
+            {
+              "name": "double jump",
+              "translation": null,
+              "link": null,
+              "starred": false
+            },
+            {
+              "name": "battle rock",
+              "translation": null,
+              "link": null,
+              "starred": false
+            },
+            {
+              "name": "salsa",
+              "translation": null,
+              "link": null,
+              "starred": false
+            }
+          ]
+        },
+        {
+          "id": "top-rocks/kick-out",
+          "name": "Kick out",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": [
+            {
+              "name": "front",
+              "translation": null,
+              "link": null,
+              "starred": false
+            },
+            {
+              "name": "back",
+              "translation": null,
+              "link": null,
+              "starred": false
+            }
+          ]
+        },
+        {
+          "id": "top-rocks/kick-and-twist",
+          "name": "Kick and twist",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "top-rocks/hustle-step",
+          "name": "Hustle step",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "top-rocks/farmer",
+          "name": "Farmer",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "top-rocks/up-rock",
+          "name": "Up rock",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": [
+            {
+              "name": "2 step / ski / hit + straight / shuffle / fold",
+              "translation": null,
+              "link": null,
+              "starred": false
+            }
+          ]
+        },
+        {
+          "id": "top-rocks/shuffle",
+          "name": "Shuffle",
+          "translation": null,
+          "link": "https://youtu.be/xLhMHci0-Dk?t=287",
+          "starred": false,
+          "details": []
+        }
+      ]
+    },
+    {
+      "id": "footwork",
+      "name": "Footwork",
+      "label": "Footwork",
+      "color": "yellow",
+      "cards": [
+        {
+          "id": "footwork/1-step",
+          "name": "1 step",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": [
+            {
+              "name": "reverse",
+              "translation": null,
+              "link": null,
+              "starred": false
+            }
+          ]
+        },
+        {
+          "id": "footwork/2-step",
+          "name": "2 step",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/3-step",
+          "name": "3 step",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/6-step",
+          "name": "6 step",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/12-step",
+          "name": "12 step",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        },
+        {
+          "id": "footwork/shuffle",
+          "name": "Shuffle",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/hook",
+          "name": "Hook",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": [
+            {
+              "name": "dolný vnútorné koleno - členok",
+              "translation": null,
+              "link": null,
+              "starred": false
+            },
+            {
+              "name": "horný členok - vonkajšie koleno",
+              "translation": null,
+              "link": null,
+              "starred": false
+            }
+          ]
+        },
+        {
+          "id": "footwork/cc",
+          "name": "CC",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/back-rock",
+          "name": "Back Rock",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/kick-out",
+          "name": "Kick out",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/octopus",
+          "name": "Octopus",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "footwork/pretzel",
+          "name": "Pretzel",
+          "translation": "praclík",
+          "link": null,
+          "starred": true,
+          "details": []
+        },
+        {
+          "id": "footwork/zulu-spin",
+          "name": "Zulu spin",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        },
+        {
+          "id": "footwork/vonkajsi-sweep",
+          "name": "Vonkajší sweep",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        },
+        {
+          "id": "footwork/vnutorny-sweep",
+          "name": "Vnútorný sweep",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze",
+      "label": "Freeze",
+      "color": "green",
+      "cards": [
+        {
+          "id": "freeze/turtle",
+          "name": "Turtle",
+          "translation": "nápich",
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/zabka",
+          "name": "Žabka",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/stojka-na-hlave",
+          "name": "Stojka na hlave",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/shoulder-freeze",
+          "name": "Shoulder freeze",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/baby-freeze",
+          "name": "Baby freeze",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/bageta",
+          "name": "Bageta",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/chair",
+          "name": "Chair",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/air-baby",
+          "name": "Air baby",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/mostik-s-prekrizenou-nohou",
+          "name": "Mostik s prekriženou nohou",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/invert",
+          "name": "Invert",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "freeze/chill",
+          "name": "Chill",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        },
+        {
+          "id": "freeze/elbow-freeze",
+          "name": "Elbow freeze",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        },
+        {
+          "id": "freeze/nike-freeze",
+          "name": "Nike freeze",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        }
+      ]
+    },
+    {
+      "id": "moves",
+      "name": "Moves",
+      "label": "Akro",
+      "color": "red",
+      "cards": [
+        {
+          "id": "moves/mlynske-kolo",
+          "name": "Mlynské kolo",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": [
+            {
+              "name": "cez jednu ruku",
+              "translation": null,
+              "link": null,
+              "starred": false
+            }
+          ]
+        },
+        {
+          "id": "moves/backspin",
+          "name": "Backspin",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "moves/swipe",
+          "name": "Swipe",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "moves/windmill",
+          "name": "Windmill",
+          "translation": null,
+          "link": null,
+          "starred": false,
+          "details": []
+        },
+        {
+          "id": "moves/flare",
+          "name": "Flare",
+          "translation": null,
+          "link": null,
+          "starred": true,
+          "details": []
+        }
+      ]
+    }
+  ]
+}
