@@ -71,7 +71,8 @@ a { color: inherit; }
 .modal__grid { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
 .modal__card .fcard { --cw: 150px; }
 .modal__title { font: 800 clamp(20px, 2.6vw, 26px) / 1.2 var(--font-head); margin: 0 0 14px; }
-.modal__hint { color: var(--muted); margin: 0; }
+.modal__hint { color: var(--muted); margin: 0; line-height: 1.5; }
+.modal__hint a { color: var(--brand); font-weight: 700; text-decoration: underline; }
 .modal__media video { display: block; width: auto; max-width: 100%; max-height: min(62vh, 560px); border-radius: 6px; background: #111; }
 .modal__cap { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; font: 700 12px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .modal__cap i { width: 8px; height: 8px; border-radius: 50%; }
@@ -99,9 +100,10 @@ a { color: inherit; }
 .v-b .b-hero { position: relative; overflow: hidden; background: var(--brand-deep); color: #fff; }
 .v-b .b-hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 5px, rgba(255,255,255,.035) 5px 14px); }
 .v-b .b-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 15% 20%, rgba(255,255,255,.14), transparent 60%); }
-.v-b .b-hero .wrap { position: relative; z-index: 1; padding: 64px 0 76px; }
+.v-b .b-hero .wrap { position: relative; z-index: 1; padding: 64px 0 76px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+.v-b .b-hero__crest { display: block; height: 170px; width: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.28)); }
 .v-b .b-hero .eyebrow { color: rgba(255,255,255,.85); margin-bottom: 22px; }
-.v-b .b-hero h1 { font: 900 clamp(44px, 6.2vw, 80px) / .95 var(--font-head); text-transform: uppercase; letter-spacing: -.03em; color: #fff; }
+.v-b .b-hero h1 { font: 900 clamp(44px, 5.6vw, 72px) / .95 var(--font-head); text-transform: uppercase; letter-spacing: -.03em; color: #fff; }
 .v-b .b-hero .dot { color: #fff; }
 .v-b .b-how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .v-b .b-how .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -188,6 +190,8 @@ a { color: inherit; }
 
 /* ---------- Responzívne ---------- */
 @media (max-width: 900px) {
+  .v-b .b-hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .v-b .b-hero__crest { height: 120px; }
   .draw__grid, .music__grid, .trainer__grid { grid-template-columns: 1fr; }
   .vid .cat { display: inline-flex; }
   .draw__board { justify-content: flex-start; }
@@ -196,6 +200,7 @@ a { color: inherit; }
   .v-b .step:first-child { border-top: 0; }
 }
 @media (max-width: 560px) {
+  .v-b .b-hero__crest { height: 92px; }
   .v-b .b-nav nav { display: none; }
   .slot { --dw: 88px; }
   .draw__board { gap: 20px; }
@@ -218,8 +223,11 @@ a { color: inherit; }
 
   <div class="b-hero">
     <div class="wrap">
-      <p class="eyebrow">MyDANCE · Breakdance</p>
-      <h1>Kartičky, hudba,<br>videá krokov<span class="dot">.</span></h1>
+      <div class="b-hero__text">
+        <p class="eyebrow">MyDANCE · Breakdance</p>
+        <h1>Kartičky, hudba,<br>videá krokov<span class="dot">.</span></h1>
+      </div>
+      <img class="b-hero__crest" src="mydance-crest-white.png" alt="MyDANCE Street Dance Studio" width="400" height="470">
     </div>
   </div>
 
@@ -289,7 +297,7 @@ a { color: inherit; }
         media = '<p class="modal__title" id="modal-title">Mrkni video 👉</p><video controls muted playsinline preload="metadata" poster="' + c.video.poster + '">'
           + c.video.sources.map(function (x) { return '<source src="' + x.src + '" type="' + x.type + '">'; }).join('') + '</video>';
       } else {
-        media = '<p class="modal__title" id="modal-title">Zatiaľ bez videa 🥲, sorry!</p><p class="modal__hint">Skús iný prvok alebo kategóriu.</p>';
+        media = '<p class="modal__title" id="modal-title">Zatiaľ bez videa 🥲, sorry!</p><p class="modal__hint">Skús iný prvok alebo kategóriu — alebo mi <a href="#trener" data-close>pošli</a>, ako sa to má správne robiť 🙂</p>';
       }
       modalBody.innerHTML = '<div class="modal__grid"><div class="modal__card">' + fcardHtml(c) + '</div><div class="modal__media">' + media + '</div></div>'
         + '<p class="modal__cap"><i style="background:var(--' + col + ')"></i>' + esc(c.name) + ' · ' + esc(c.label) + '</p>';
