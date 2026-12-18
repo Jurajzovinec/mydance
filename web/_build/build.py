@@ -37,6 +37,29 @@ WEB_ORDER = ["top-rocks", "footwork", "moves", "freeze"]
 cat_by_id = {c["id"]: c for c in cats}
 cats_web = [cat_by_id[i] for i in WEB_ORDER]
 
+VIDEO_BASE = os.environ.get("VIDEO_BASE", "public/video")  # prepne Video/upload_r2.py; alebo ručne, napr. https://video.mydance.sk
+MANIFEST = WEB / "public" / "video" / "manifest.json"
+
+
+def load_videos() -> dict:
+    """(id kategórie, názov) -> video z manifest.json (Video/optimize.py)."""
+    if not MANIFEST.exists():
+        return {}
+    out = {}
+    for v in json.loads(MANIFEST.read_text(encoding="utf-8")).get("videos", []):
+        sources = []
+        if "av1" in v["sources"]:
+            sources.append({"src": f'{VIDEO_BASE}/{v["sources"]["av1"]["file"]}', "type": "video/mp4; codecs=av01.0.08M.08"})
+        if "h264" in v["sources"]:
+            sources.append({"src": f'{VIDEO_BASE}/{v["sources"]["h264"]["file"]}', "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"})
+        out[(v["category"]["id"], v["title"].casefold())] = {
+            "poster": f'{VIDEO_BASE}/{v["poster"]}', "sources": sources, "duration": v["duration"],
+        }
+    return out
+
+
+VIDEOS = load_videos()
+
 sil_css = "".join(
     f'--sil-{k}:url("data:image/png;base64,{base64.b64encode((CARDS / "silhouettes" / f).read_bytes()).decode()}");'
     for k, f in SIL.items()
@@ -49,7 +72,9 @@ def esc(s: str) -> str:
 
 # --- Vyžrebuj 3 kartičky: zo zaškrtnutých kategórií, zoradené ako set --------------------------
 DEFAULT_ON = {"top-rocks", "footwork", "freeze"}  # Akro doma nepôjde - prednastavené vypnuté
-deck = [{"name": card["name"], "cat": c["id"], "label": c["label"]} for c, card in all_cards]
+deck = [{"name": card["name"], "cat": c["id"], "label": c["label"], "video": VIDEOS.get((c["id"], card["name"].casefold()))}
+        for c, card in all_cards]
+WITH_VIDEO = sum(1 for d in deck if d["video"])
 DECK_JSON = json.dumps(deck, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -70,7 +95,11 @@ def draw_html() -> str:
         f'<p class="sub">Tri kartičky z vybraných kategórií — môžu byť aj z tej istej — zoradené ako set: {esc(order_txt)}. Doma napríklad Akro vynechaj.</p>'
         f'<div class="draw__filters" role="group" aria-label="Kategórie, z ktorých žrebovať">{chips}</div>'
         f'<button type="button" class="btn btn--cta draw__btn">Vyžrebuj 3 kartičky</button></div>'
-        f'<div class="draw__board" aria-live="polite">{slots}</div></div></section>'
+        f'<div class="draw__board" aria-live="polite">{slots}</div></div>'
+        '<div class="modal" hidden><div class="modal__backdrop" data-close></div>'
+        '<div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">'
+        '<button type="button" class="modal__close" data-close aria-label="Zavrieť">×</button><div class="modal__body"></div></div></div>'
+        '</section>'
     )
 
 
@@ -112,8 +141,6 @@ def music_html() -> str:
 
 
 # --- Videa krokov: manifest z Video/optimize.py -> mriežka podľa kategórie -------------------------
-VIDEO_BASE = os.environ.get("VIDEO_BASE", "public/video")  # prepne Video/upload_r2.py; alebo ručne, napr. https://video.mydance.sk
-MANIFEST = WEB / "public" / "video" / "manifest.json"
 
 
 def video_fig(v: dict) -> str:
@@ -202,3 +229,4 @@ if PDF_SRC.exists():
     shutil.copyfile(PDF_SRC, PDF_OUT)
 print(f"{OUT} ({OUT.stat().st_size / 1024:.0f} KB) · karticky.pdf: {pdf}")
 print(f"{total} kartičiek, {pages} strán; " + ", ".join(f'{c["label"]}={len(c["cards"])}' for c in cats_web))
+print(f"{WITH_VIDEO}/{len(deck)} kariet má video (manifest + {VIDEO_BASE})")

@@ -57,6 +57,25 @@ a { color: inherit; }
 .fcard__name { position: relative; display: block; font-family: var(--font-head); font-weight: 800; font-size: calc(var(--cw) * .135); line-height: 1.1; color: var(--text); text-align: center; overflow-wrap: break-word; --halo: calc(var(--cw) * .017);
   text-shadow: var(--halo) 0 0 var(--tint), calc(var(--halo) * -1) 0 0 var(--tint), 0 var(--halo) 0 var(--tint), 0 calc(var(--halo) * -1) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * .71) 0 var(--tint), calc(var(--halo) * .71) calc(var(--halo) * -.71) 0 var(--tint), calc(var(--halo) * -.71) calc(var(--halo) * -.71) 0 var(--tint); }
 .fcard--long .fcard__name { font-size: calc(var(--cw) * .112); }
+.fcard--btn { cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.fcard--btn:hover { transform: translateY(-4px); box-shadow: 0 22px 36px -16px rgba(0,0,0,.5); }
+.fcard--btn:focus-visible { outline: none; transform: translateY(-4px); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brand); }
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; opacity: 0; transition: opacity .25s ease; }
+.modal[hidden] { display: none; }
+.modal.is-open { opacity: 1; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(20,10,10,.74); }
+.modal__box { position: relative; width: min(760px, 100%); background: #fff; color: var(--ink); border-radius: 10px; padding: 28px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); transform: translateY(10px) scale(.98); transition: transform .25s ease; max-height: calc(100vh - 48px); overflow: auto; }
+.modal.is-open .modal__box { transform: none; }
+.modal__close { position: absolute; right: 12px; top: 10px; width: 40px; height: 40px; border: 0; background: transparent; font: 400 30px/1 var(--font-body); color: var(--muted); cursor: pointer; border-radius: 50%; }
+.modal__close:hover, .modal__close:focus-visible { background: var(--wash); color: var(--ink); outline: none; }
+.modal__grid { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+.modal__card .fcard { --cw: 150px; }
+.modal__title { font: 800 clamp(20px, 2.6vw, 26px) / 1.2 var(--font-head); margin: 0 0 14px; }
+.modal__hint { color: var(--muted); margin: 0; }
+.modal__media video { display: block; width: auto; max-width: 100%; max-height: min(62vh, 560px); border-radius: 6px; background: #111; }
+.modal__cap { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; font: 700 12px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.modal__cap i { width: 8px; height: 8px; border-radius: 50%; }
+@media (max-width: 640px) { .modal__grid { grid-template-columns: 1fr; justify-items: center; text-align: center; } .modal__card .fcard { --cw: 110px; } }
 
 /* ---------- Spoločné sekcie ---------- */
 .h-site { font: 700 34px/1.1 var(--font-head); color: var(--ink); }
@@ -86,11 +105,9 @@ a { color: inherit; }
 .v-b .step:first-child { border-left: 0; padding-left: 0; }
 .v-b .step b { display: block; font: 900 12px/1 var(--font-head); letter-spacing: .14em; color: var(--brand); margin-bottom: 16px; }
 .v-b .step h3 { font: 800 18px/1.2 var(--font-head); margin-bottom: 8px; }
+.v-b .step h3 .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-weight: 400; margin-right: 4px; }
 .v-b .step p { color: #555; line-height: 1.5; font-size: 15px; }
-.v-b .b-close { background: #1b1b1b; color: #fff; padding: 56px 0; }
-.v-b .b-close .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-.v-b .b-close h2 { font: 400 clamp(28px, 3.6vw, 40px) / 1.1 var(--font-body); text-wrap: balance; }
-.v-b .b-close p { color: #aaa; margin-top: 8px; }
+.v-b .step .btn { margin-top: 18px; padding: 12px 18px; font-size: 12px; }
 .v-b .b-foot { padding: 28px 0; color: var(--muted); font-size: 13px; }
 .v-b .b-foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .v-b .social a { background: #eee; color: #333; }
@@ -180,7 +197,7 @@ a { color: inherit; }
   .slot:not(:first-child)::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .social a, .slot .flip { transition: none; }
+  .btn, .social a, .slot .flip, .modal, .modal__box, .fcard--btn { transition: none; }
 }
 </style>
 </head>
@@ -206,19 +223,12 @@ a { color: inherit; }
 
   <section class="b-how" id="ako-na-to">
     <div class="wrap">
-      <div class="step"><b>Krok 01</b><h3>Stiahni PDF</h3><p>@@PAGES@@ strán A4, 9 kartičiek na stranu, farby presne podľa kategórie.</p></div>
-      <div class="step"><b>Krok 02</b><h3>Vytlač a vystrihni</h3><p>Vytlač na hrubší papier a vystrihni pozdĺž farebného okraja — 9 × 5 cm na kartičku.</p></div>
-      <div class="step"><b>Krok 03</b><h3>Trénuj</h3><p>Jedna farba naraz, alebo vyžrebovaný set. Kartičky sa zmestia do vrecka.</p></div>
-      <div class="step"><b>Krok 04</b><h3>Poznač si</h3><p>Popíš si na kartičku, ako sa ti trik robí lepšie, a poznač si aj svoje variácie.</p></div>
+      <div class="step"><b>Krok 01</b><h3><span class="emoji">📄</span> Stiahni PDF</h3><p>@@PAGES@@ strán A4, 9 kartičiek na stranu, farby presne podľa kategórie.</p><a class="btn btn--cta" href="karticky.pdf" download>Stiahnuť PDF</a></div>
+      <div class="step"><b>Krok 02</b><h3><span class="emoji">✂️</span> Vytlač a vystrihni</h3><p>Vytlač na hrubší papier a vystrihni pozdĺž farebného okraja — 9 × 5 cm na kartičku.</p></div>
+      <div class="step"><b>Krok 03</b><h3><span class="emoji">💪</span> Trénuj</h3><p>Jedna farba naraz, alebo vyžrebovaný set. Kartičky sa zmestia do vrecka.</p></div>
+      <div class="step"><b>Krok 04</b><h3><span class="emoji">📝</span> Poznač si</h3><p>Popíš si na kartičku, ako sa ti trik robí lepšie, a poznač si aj svoje variácie.</p></div>
     </div>
   </section>
-
-  <div class="b-close">
-    <div class="wrap">
-      <div><h2>Pripravený na tréning?</h2><p>Stiahni, vytlač, vystrihni. Zvyšok je tanec.</p></div>
-      <a class="btn btn--cta" href="karticky.pdf" download>Stiahnuť kartičky (PDF)</a>
-    </div>
-  </div>
 
   @@MUSIC@@
 
@@ -259,6 +269,34 @@ a { color: inherit; }
     var btn = sec.querySelector('.draw__btn');
     var chips = Array.prototype.slice.call(sec.querySelectorAll('.chip'));
     var slots = Array.prototype.slice.call(sec.querySelectorAll('.slot'));
+    var modal = sec.querySelector('.modal'), modalBody = modal.querySelector('.modal__body'), lastFocus = null, modalTimer = null;
+    function closeModal() {
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      clearTimeout(modalTimer);
+      modalTimer = setTimeout(function () { modal.hidden = true; modalBody.innerHTML = ''; }, reduce ? 0 : 250);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function openModal(c) {
+      lastFocus = document.activeElement;
+      var col = CAT_COLOR[c.cat];
+      var media;
+      if (c.video) {
+        media = '<p class="modal__title" id="modal-title">Mrkni video 👉</p><video controls playsinline preload="metadata" poster="' + c.video.poster + '">'
+          + c.video.sources.map(function (x) { return '<source src="' + x.src + '" type="' + x.type + '">'; }).join('') + '</video>';
+      } else {
+        media = '<p class="modal__title" id="modal-title">Zatiaľ bez videa 🥲, sorry!</p><p class="modal__hint">Skús iný prvok alebo kategóriu.</p>';
+      }
+      modalBody.innerHTML = '<div class="modal__grid"><div class="modal__card">' + fcardHtml(c) + '</div><div class="modal__media">' + media + '</div></div>'
+        + '<p class="modal__cap"><i style="background:var(--' + col + ')"></i>' + esc(c.name) + ' · ' + esc(c.label) + '</p>';
+      modal.hidden = false; void modal.offsetWidth; modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      var v = modalBody.querySelector('video');
+      if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      modal.querySelector('.modal__close').focus();
+    }
+    modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
     function sync() {
       enabled = chips.filter(function (c) { return c.classList.contains('on'); }).map(function (c) { return c.dataset.cat; });
       btn.disabled = enabled.length === 0;
@@ -293,6 +331,11 @@ a { color: inherit; }
           if (!c) return;
           var col = CAT_COLOR[c.cat];
           s.querySelector('.front').innerHTML = fcardHtml(c);
+          var el = s.querySelector('.front .fcard'), card = c;
+          el.classList.add('fcard--btn'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', c.name + (c.video ? ' – mrkni video' : ' – zatiaľ bez videa'));
+          el.onclick = function () { openModal(card); };
+          el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } };
           var cap = s.querySelector('.slot__cat');
           cap.innerHTML = '<i></i>' + esc(c.label);
           cap.style.setProperty('--c', 'var(--' + col + ')');
