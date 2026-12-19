@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T22:02:48",
+ "generated": "2026-12-19T10:53:02",
  "videos": [
   {
    "slug": "001-top-rock-two-step",
@@ -28,7 +28,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 28197191
+   "sourceSize": 28197191,
+   "card": "2 step",
+   "variation": null
   },
   {
    "slug": "002-top-rock-kick-out",
@@ -57,7 +59,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 5761134
+   "sourceSize": 5761134,
+   "card": "Kick out",
+   "variation": null
   },
   {
    "slug": "003-top-rock-kick-and-twist",
@@ -86,7 +90,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 6079421
+   "sourceSize": 6079421,
+   "card": "Kick and twist",
+   "variation": null
   },
   {
    "slug": "004-top-rock-hustle-step",
@@ -115,7 +121,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 5621869
+   "sourceSize": 5621869,
+   "card": "Hustle step",
+   "variation": null
   },
   {
    "slug": "005-top-rock-jumping-up-rock",
@@ -144,7 +152,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 4527466
+   "sourceSize": 4527466,
+   "card": "Up rock",
+   "variation": "Jumping"
   },
   {
    "slug": "006-top-rock-hitting-up-rock",
@@ -173,7 +183,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 4137603
+   "sourceSize": 4137603,
+   "card": "Up rock",
+   "variation": "Hitting"
   },
   {
    "slug": "007-top-rock-battle-rock",
@@ -202,7 +214,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 6131152
+   "sourceSize": 6131152,
+   "card": "Battle rock",
+   "variation": null
   },
   {
    "slug": "008-footwork-six-step",
@@ -231,7 +245,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 3638271
+   "sourceSize": 3638271,
+   "card": "6 step",
+   "variation": null
   },
   {
    "slug": "009-footwork-one-step",
@@ -260,7 +276,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 2369048
+   "sourceSize": 2369048,
+   "card": "1 step",
+   "variation": null
   },
   {
    "slug": "010-footwork-three-step",
@@ -289,7 +307,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 2721720
+   "sourceSize": 2721720,
+   "card": "3 step",
+   "variation": null
   },
   {
    "slug": "011-footwork-two-step",
@@ -318,7 +338,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 4675156
+   "sourceSize": 4675156,
+   "card": "2 step",
+   "variation": null
   },
   {
    "slug": "012-footwork-shuffle",
@@ -347,7 +369,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 3941033
+   "sourceSize": 3941033,
+   "card": "Shuffle",
+   "variation": null
   },
   {
    "slug": "013-footwork-cc",
@@ -376,7 +400,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 2560466
+   "sourceSize": 2560466,
+   "card": "CC",
+   "variation": null
   },
   {
    "slug": "014-footwork-octopus",
@@ -405,7 +431,9 @@
      "height": 1280
     }
    },
-   "sourceSize": 2998143
+   "sourceSize": 2998143,
+   "card": "Octopus",
+   "variation": null
   }
  ]
 }

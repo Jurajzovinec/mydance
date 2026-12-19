@@ -42,19 +42,19 @@ MANIFEST = WEB / "public" / "video" / "manifest.json"
 
 
 def load_videos() -> dict:
-    """(id kategórie, názov) -> video z manifest.json (Video/optimize.py)."""
+    """(id kategórie, názov karty) -> zoznam variácií videí z manifest.json (Video/optimize.py)."""
     if not MANIFEST.exists():
         return {}
-    out = {}
+    out: dict = {}
     for v in json.loads(MANIFEST.read_text(encoding="utf-8")).get("videos", []):
         sources = []
         if "av1" in v["sources"]:
             sources.append({"src": f'{VIDEO_BASE}/{v["sources"]["av1"]["file"]}', "type": "video/mp4; codecs=av01.0.08M.08"})
         if "h264" in v["sources"]:
             sources.append({"src": f'{VIDEO_BASE}/{v["sources"]["h264"]["file"]}', "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"})
-        out[(v["category"]["id"], v["title"].casefold())] = {
-            "poster": f'{VIDEO_BASE}/{v["poster"]}', "sources": sources, "duration": v["duration"],
-        }
+        key = (v["category"]["id"], v.get("card", v["title"]).casefold())
+        out.setdefault(key, []).append({"poster": f'{VIDEO_BASE}/{v["poster"]}', "sources": sources,
+                                        "duration": v["duration"], "variation": v.get("variation")})
     return out
 
 
@@ -72,9 +72,10 @@ def esc(s: str) -> str:
 
 # --- Vyžrebuj 3 kartičky: zo zaškrtnutých kategórií, zoradené ako set --------------------------
 DEFAULT_ON = {"top-rocks", "footwork", "freeze"}  # Akro doma nepôjde - prednastavené vypnuté
-deck = [{"name": card["name"], "cat": c["id"], "label": c["label"], "video": VIDEOS.get((c["id"], card["name"].casefold()))}
+deck = [{"name": card["name"], "cat": c["id"], "label": c["label"], "videos": VIDEOS.get((c["id"], card["name"].casefold()), [])}
         for c, card in all_cards]
-WITH_VIDEO = sum(1 for d in deck if d["video"])
+WITH_VIDEO = sum(1 for d in deck if d["videos"])
+MULTI = sum(1 for d in deck if len(d["videos"]) > 1)
 DECK_JSON = json.dumps(deck, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -230,4 +231,4 @@ if PDF_SRC.exists():
     shutil.copyfile(PDF_SRC, PDF_OUT)
 print(f"{OUT} ({OUT.stat().st_size / 1024:.0f} KB) · karticky.pdf: {pdf}")
 print(f"{total} kartičiek, {pages} strán; " + ", ".join(f'{c["label"]}={len(c["cards"])}' for c in cats_web))
-print(f"{WITH_VIDEO}/{len(deck)} kariet má video (manifest + {VIDEO_BASE})")
+print(f"{WITH_VIDEO}/{len(deck)} kariet má video, {MULTI} s viacerými variáciami ({VIDEO_BASE})")

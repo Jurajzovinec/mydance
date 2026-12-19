@@ -79,16 +79,49 @@ def ffprobe(path: pathlib.Path) -> dict:
             "width": video.get("width"), "height": video.get("height")}
 
 
-def parse_name(stem: str) -> tuple[str, str | None]:
-    """'008-footwork-six-step' -> ('6 step', 'footwork'); '014-footwork-octopus' -> ('Octopus', 'footwork')."""
+MANIFEST_CARDS = HERE / "cards.json"  # voliteľné: {"<slug>": "<názov karty>"} keď názov súboru != názov karty
+
+
+def load_card_overrides() -> dict:
+    if MANIFEST_CARDS.exists():
+        try:
+            data = json.loads(MANIFEST_CARDS.read_text(encoding="utf-8"))
+            return {k: v for k, v in data.items() if not k.startswith("_")}
+        except json.JSONDecodeError:
+            print(f"VAROVANIE: {MANIFEST_CARDS} nie je platný JSON - ignorujem", file=sys.stderr)
+    return {}
+
+
+def title_of(slug: str) -> str:
+    """'six-step' -> '6 step', 'cc' -> 'CC', 'jumping' -> 'Jumping'."""
+    words = [NUMBER.get(w, w) for w in slug.split("-")]
+    t = " ".join(words)
+    return t[0].upper() + t[1:] if t else slug
+
+
+def parse_name(stem: str) -> dict:
+    """'008-footwork-six-step' -> card '6 step', variation None
+    '015-freeze-baby-freeze--wide' -> card 'Baby freeze', variation 'Wide'
+    + cards.json override: '005-top-rock-jumping-up-rock' -> card 'Up rock', variation 'Jumping'."""
     body = re.sub(r"^\d+-", "", stem)
-    # kategória = najdlhší známy prefix pred '-' (greedy regex by si zjedol aj prvú slovo prvku)
     cat_key = next((k for k in sorted(CATEGORY, key=len, reverse=True) if body.startswith(k + "-")), None)
     move = body[len(cat_key) + 1:] if cat_key else body
-    words = [NUMBER.get(w, w) for w in move.split("-")]
-    title = " ".join(words)
-    title = title[0].upper() + title[1:] if title else stem
-    return title, cat_key
+    card_slug, _, variation_slug = move.partition("--")
+    card = title_of(card_slug)
+    variation = title_of(variation_slug) if variation_slug else None
+    title = title_of(move.replace("--", "-"))  # celý názov prvku (mriežka Videa krokov)
+    override = load_card_overrides().get(stem)
+    if override:
+        card = override
+        rest = card_slug
+        for w in reversed(override.lower().split()):  # odrež slová KARTY z konca názvu -> variácia (napr. jumping)
+            w = NUMBER.get(w, w)
+            if rest.endswith(w):
+                rest = rest[: -len(w)].rstrip("-")
+            else:
+                break
+        variation = title_of(rest) if rest else variation
+    return {"title": title, "cat_key": cat_key, "card": card, "variation": variation}
 
 
 def newer_than(outputs: list[pathlib.Path], source: pathlib.Path) -> bool:
@@ -125,20 +158,20 @@ def main() -> int:
         slug = src.stem
         poster = OUT / f"{slug}.jpg"
         files = {c: OUT / f"{slug}.{c}.mp4" for c in codecs}
-        title, cat_key = parse_name(slug)
-        cat_id, cat_label, cat_color = CATEGORY.get(cat_key or "", ("other", "Iné", "gray"))
-
         if not args.force and newer_than([poster, *files.values()], src):
             entry = old_by_slug.get(slug)
             if entry and all(c in entry.get("sources", {}) for c in codecs):
-                title, cat_key = parse_name(slug)  # názov/kategória vždy prepočítaj (menná konvencia sa môže zmeniť)
-                cat_id, cat_label, cat_color = CATEGORY.get(cat_key or "", ("other", "Iné", "gray"))
-                entry.update({"title": title, "category": {"id": cat_id, "label": cat_label, "color": cat_color}})
+                meta = parse_name(slug)  # metadáta vždy prepočítaj (konvencia mien / cards.json sa môže zmeniť)
+                cat_id, cat_label, cat_color = CATEGORY.get(meta["cat_key"] or "", ("other", "Iné", "gray"))
+                entry.update({"title": meta["title"], "card": meta["card"], "variation": meta["variation"],
+                              "category": {"id": cat_id, "label": cat_label, "color": cat_color}})
                 results.append(entry)
                 print(f"= {slug:40s} preskočené (hotové)")
                 continue
 
         t = time.time()
+        meta = parse_name(slug)
+        cat_id, cat_label, cat_color = CATEGORY.get(meta["cat_key"] or "", ("other", "Iné", "gray"))
         src_info = ffprobe(src)
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "1", "-i", str(src), "-vf", SCALE_POSTER,
              "-frames:v", "1", "-q:v", "6", str(poster)])
@@ -151,7 +184,7 @@ def main() -> int:
             sources_out[c] = {"file": out.name, "size": info["size"], "width": info["width"], "height": info["height"]}
         first = sources_out[codecs[0]]
         entry = {
-            "slug": slug, "title": title,
+            "slug": slug, "title": meta["title"], "card": meta["card"], "variation": meta["variation"],
             "category": {"id": cat_id, "label": cat_label, "color": cat_color},
             "duration": round(src_info["duration"], 2),
             "width": first["width"], "height": first["height"],

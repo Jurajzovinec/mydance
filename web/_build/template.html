@@ -74,6 +74,11 @@ a { color: inherit; }
 .modal__hint { color: var(--muted); margin: 0; line-height: 1.5; }
 .modal__hint a { color: var(--brand); font-weight: 700; text-decoration: underline; }
 .modal__media video { display: block; width: auto; max-width: 100%; max-height: min(62vh, 560px); border-radius: 6px; background: #111; }
+.modal__pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.modal__pill { font: 700 12px/1 var(--font-head); letter-spacing: .06em; text-transform: uppercase; padding: 10px 14px; min-height: 36px; box-sizing: border-box; border: 1.5px solid #d6d6d6; background: #fff; color: var(--ink); border-radius: 999px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.modal__pill:hover { border-color: var(--ink); }
+.modal__pill.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.modal__pill:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 .modal__cap { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; font: 700 12px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .modal__cap i { width: 8px; height: 8px; border-radius: 50%; }
 @media (max-width: 640px) { .modal__grid { grid-template-columns: 1fr; justify-items: center; text-align: center; } .modal__card .fcard { --cw: 110px; } }
@@ -240,6 +245,8 @@ a { color: inherit; }
   .modal__card { display: none; }
   .modal__title { font-size: 20px; margin: 0 0 10px; padding-right: 40px; }
   .modal__media video { max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); margin: 0 auto; }
+  .modal__media.has-pills video { max-height: calc(100vh - 250px); max-height: calc(100dvh - 250px); }
+  .modal__pill { min-height: 44px; }
   .modal__cap { margin-top: 12px; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -330,25 +337,37 @@ a { color: inherit; }
     var btn = sec.querySelector('.draw__btn');
     var chips = Array.prototype.slice.call(sec.querySelectorAll('.chip'));
     var slots = Array.prototype.slice.call(sec.querySelectorAll('.slot'));
-    var modal = sec.querySelector('.modal'), modalBody = modal.querySelector('.modal__body'), lastFocus = null, modalTimer = null;
+    var modal = sec.querySelector('.modal'), modalBody = modal.querySelector('.modal__body'), lastFocus = null, modalTimer = null, modalCard = null;
+    function videoTag(v) { return '<video controls muted playsinline preload="metadata" poster="' + v.poster + '">' + v.sources.map(function (x) { return '<source src="' + x.src + '" type="' + x.type + '">'; }).join('') + '</video>'; }
+    modalBody.addEventListener('click', function (e) {
+      var b = e.target.closest('.modal__pill');
+      if (!b || !modalCard) return;
+      var v = modalCard[+b.dataset.i], vid = modalBody.querySelector('video');
+      Array.prototype.forEach.call(modalBody.querySelectorAll('.modal__pill'), function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      if (vid && v) { vid.poster = v.poster; vid.innerHTML = v.sources.map(function (x) { return '<source src="' + x.src + '" type="' + x.type + '">'; }).join(''); vid.load(); var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
     function closeModal() {
       modal.classList.remove('is-open');
       document.body.style.overflow = '';
       clearTimeout(modalTimer);
       modalTimer = setTimeout(function () { modal.hidden = true; modalBody.innerHTML = ''; }, reduce ? 0 : 250);
+      modalCard = null;
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     function openModal(c) {
       lastFocus = document.activeElement;
       var col = CAT_COLOR[c.cat];
-      var media;
-      if (c.video) {
-        media = '<p class="modal__title" id="modal-title">Mrkni video 👉</p><video controls muted playsinline preload="metadata" poster="' + c.video.poster + '">'
-          + c.video.sources.map(function (x) { return '<source src="' + x.src + '" type="' + x.type + '">'; }).join('') + '</video>';
+      var vids = c.videos || [], media;
+      modalCard = vids;
+      if (vids.length) {
+        var pills = vids.length > 1 ? '<div class="modal__pills" role="tablist" aria-label="Variácie">' + vids.map(function (x, i) {
+          return '<button type="button" class="modal__pill' + (i ? '' : ' is-on') + '" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-i="' + i + '">' + esc(x.variation || 'Základná') + '</button>';
+        }).join('') + '</div>' : '';
+        media = '<p class="modal__title" id="modal-title">Mrkni video 👉</p>' + pills + videoTag(vids[0]);
       } else {
         media = '<p class="modal__title" id="modal-title">Zatiaľ bez videa 🥲, sorry!</p><p class="modal__hint">Skús iný prvok alebo kategóriu — alebo mi <a href="#trener" data-close>pošli</a>, ako sa to má správne robiť 🙂</p>';
       }
-      modalBody.innerHTML = '<div class="modal__grid"><div class="modal__card">' + fcardHtml(c) + '</div><div class="modal__media">' + media + '</div></div>'
+      modalBody.innerHTML = '<div class="modal__grid"><div class="modal__card">' + fcardHtml(c) + '</div><div class="modal__media' + (vids.length > 1 ? ' has-pills' : '') + '">' + media + '</div></div>'
         + '<p class="modal__cap"><i style="background:var(--' + col + ')"></i>' + esc(c.name) + ' · ' + esc(c.label) + '</p>';
       modal.hidden = false; void modal.offsetWidth; modal.classList.add('is-open');
       document.body.style.overflow = 'hidden';
@@ -394,7 +413,7 @@ a { color: inherit; }
           s.querySelector('.front').innerHTML = fcardHtml(c);
           var el = s.querySelector('.front .fcard'), card = c;
           el.classList.add('fcard--btn'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
-          el.setAttribute('aria-label', c.name + (c.video ? ' – mrkni video' : ' – zatiaľ bez videa'));
+          el.setAttribute('aria-label', c.name + (c.videos && c.videos.length ? ' – mrkni video' : ' – zatiaľ bez videa'));
           el.onclick = function () { openModal(card); };
           el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } };
           var cap = s.querySelector('.slot__cat');
