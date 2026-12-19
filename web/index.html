@@ -96,6 +96,13 @@ a { color: inherit; }
 .v-b .b-nav nav { display: flex; gap: 26px; margin-left: auto; font: 700 12px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; }
 .v-b .b-nav nav a { text-decoration: none; }
 .v-b .b-nav nav a:hover { color: var(--brand); }
+.nav-toggle { display: none; width: 44px; height: 44px; margin-left: auto; padding: 11px; border: 0; background: transparent; border-radius: 8px; cursor: pointer; }
+.nav-toggle span { display: block; height: 2px; width: 22px; background: var(--ink); margin: 4px 0; transition: transform .2s ease, opacity .2s ease; transform-origin: 50% 50%; }
+.nav-toggle:active { background: var(--wash); }
+.nav-toggle:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.v-b .b-nav.nav-open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.v-b .b-nav.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.v-b .b-nav.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 /* červený kontajner ako na mydance.sk: tmavočervená so „žalúziami“ a odleskom, biely text */
 .v-b .b-hero { position: relative; overflow: hidden; background: var(--brand-deep); color: #fff; }
 .v-b .b-hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 5px, rgba(255,255,255,.035) 5px 14px); }
@@ -200,14 +207,40 @@ a { color: inherit; }
   .v-b .step:first-child { border-top: 0; }
 }
 @media (max-width: 560px) {
-  .v-b .b-hero__crest { height: 92px; }
-  .v-b .b-nav nav { display: none; }
-  .slot { --dw: 88px; }
-  .draw__board { gap: 20px; }
+  .slot { --dw: 104px; }
+  .draw__board { gap: 14px; }
   .slot:not(:first-child)::before { display: none; }
 }
+
+/* ---------- Mobil (≤ 700 px): hamburger menu, väčšie tap targety, modal bez skrolovania ---------- */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(0,0,0,.08); }
+  .v-b .b-nav { position: sticky; top: 0; z-index: 50; background: #fff; }
+  .v-b .b-nav .wrap { position: static; }
+  .v-b .b-nav nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; margin: 0; padding: 4px 24px 12px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 30px -20px rgba(0,0,0,.25); }
+  .v-b .b-nav.nav-open nav { display: flex; }
+  .v-b .b-nav nav a { padding: 15px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+  .v-b .b-nav nav a:last-child { border-bottom: 0; }
+  .nav-toggle { display: block; }
+  .br-wide { display: none; }
+  .v-b .b-hero h1 { font-size: clamp(34px, 9.6vw, 44px); line-height: 1; }
+  .v-b .b-hero .wrap { padding: 44px 0 44px; }
+  .v-b .b-hero__crest { height: 104px; }
+  .h-site { font-size: 30px; }
+  .chip { padding: 12px 14px; min-height: 44px; box-sizing: border-box; }
+  .btn { padding: 16px 20px; min-height: 44px; box-sizing: border-box; }
+  .v-b .step .btn { padding: 14px 18px; }
+  .modal { padding: 10px; }
+  .modal__box { padding: 18px 16px 16px; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); border-radius: 10px; }
+  .modal__close { width: 44px; height: 44px; right: 6px; top: 4px; }
+  .modal__grid { grid-template-columns: 1fr; gap: 14px; }
+  .modal__card { display: none; }
+  .modal__title { font-size: 20px; margin: 0 0 10px; padding-right: 40px; }
+  .modal__media video { max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); margin: 0 auto; }
+  .modal__cap { margin-top: 12px; justify-content: center; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .btn, .social a, .slot .flip, .modal, .modal__box, .fcard--btn { transition: none; }
+  .btn, .social a, .slot .flip, .modal, .modal__box, .fcard--btn, .nav-toggle span { transition: none; }
 }
 </style>
 </head>
@@ -217,7 +250,8 @@ a { color: inherit; }
   <header class="b-nav">
     <div class="wrap">
       <a class="wordmark" href="#">My<b>DANCE</b></a>
-      <nav><a href="#karticky">Kartičky</a><a href="#hudba">Hudba</a><a href="#videa">Videa krokov</a><a class="ext" href="https://mydance.sk" target="_blank" rel="noopener">mydance.sk ↗</a></nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav id="site-nav"><a href="#karticky">Kartičky</a><a href="#hudba">Hudba</a><a href="#videa">Videa krokov</a><a class="ext" href="https://mydance.sk" target="_blank" rel="noopener">mydance.sk ↗</a></nav>
     </div>
   </header>
 
@@ -225,7 +259,7 @@ a { color: inherit; }
     <div class="wrap">
       <div class="b-hero__text">
         <p class="eyebrow">MyDANCE · Breakdance</p>
-        <h1>Kartičky, hudba,<br>videá krokov<span class="dot">.</span></h1>
+        <h1>Kartičky, hudba,<br class="br-wide"> videá krokov<span class="dot">.</span></h1>
       </div>
       <img class="b-hero__crest" src="mydance-crest-white.png" alt="MyDANCE Street Dance Studio" width="400" height="470">
     </div>
@@ -262,6 +296,18 @@ a { color: inherit; }
 </main>
 
 <script type="application/json" id="deck">[{"name": "2 step", "cat": "top-rocks", "label": "Top Rocks", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/001-top-rock-two-step.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/001-top-rock-two-step.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/001-top-rock-two-step.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 24.53}}, {"name": "Kick out", "cat": "top-rocks", "label": "Top Rocks", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/002-top-rock-kick-out.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/002-top-rock-kick-out.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/002-top-rock-kick-out.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 20.2}}, {"name": "Kick and twist", "cat": "top-rocks", "label": "Top Rocks", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/003-top-rock-kick-and-twist.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/003-top-rock-kick-and-twist.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/003-top-rock-kick-and-twist.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 21.13}}, {"name": "Hustle step", "cat": "top-rocks", "label": "Top Rocks", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/004-top-rock-hustle-step.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/004-top-rock-hustle-step.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/004-top-rock-hustle-step.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 19.6}}, {"name": "Farmer", "cat": "top-rocks", "label": "Top Rocks", "video": null}, {"name": "Up rock", "cat": "top-rocks", "label": "Top Rocks", "video": null}, {"name": "Shuffle", "cat": "top-rocks", "label": "Top Rocks", "video": null}, {"name": "1 step", "cat": "footwork", "label": "Footwork", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/009-footwork-one-step.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/009-footwork-one-step.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/009-footwork-one-step.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 9.93}}, {"name": "2 step", "cat": "footwork", "label": "Footwork", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/011-footwork-two-step.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/011-footwork-two-step.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/011-footwork-two-step.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 16.97}}, {"name": "3 step", "cat": "footwork", "label": "Footwork", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/010-footwork-three-step.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/010-footwork-three-step.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/010-footwork-three-step.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 10.0}}, {"name": "6 step", "cat": "footwork", "label": "Footwork", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/008-footwork-six-step.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/008-footwork-six-step.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/008-footwork-six-step.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 12.6}}, {"name": "12 step", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "Shuffle", "cat": "footwork", "label": "Footwork", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/012-footwork-shuffle.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/012-footwork-shuffle.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/012-footwork-shuffle.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 14.17}}, {"name": "Hook", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "CC", "cat": "footwork", "label": "Footwork", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/013-footwork-cc.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/013-footwork-cc.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/013-footwork-cc.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 11.03}}, {"name": "Back Rock", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "Kick out", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "Octopus", "cat": "footwork", "label": "Footwork", "video": {"poster": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/014-footwork-octopus.jpg", "sources": [{"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/014-footwork-octopus.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.08"}, {"src": "https://pub-ee028f32dc364230b0be9ab782bbee9a.r2.dev/014-footwork-octopus.h264.mp4", "type": "video/mp4; codecs=avc1.64001F,mp4a.40.2"}], "duration": 11.67}}, {"name": "Pretzel", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "Zulu spin", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "Vonkajší sweep", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "Vnútorný sweep", "cat": "footwork", "label": "Footwork", "video": null}, {"name": "Turtle", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Žabka", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Stojka na hlave", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Shoulder freeze", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Baby freeze", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Bageta", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Chair", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Air baby", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Mostik s prekriženou nohou", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Invert", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Chill", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Elbow freeze", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Nike freeze", "cat": "freeze", "label": "Freeze", "video": null}, {"name": "Mlynské kolo", "cat": "moves", "label": "Akro", "video": null}, {"name": "Backspin", "cat": "moves", "label": "Akro", "video": null}, {"name": "Swipe", "cat": "moves", "label": "Akro", "video": null}, {"name": "Windmill", "cat": "moves", "label": "Akro", "video": null}, {"name": "Flare", "cat": "moves", "label": "Akro", "video": null}]</script>
+<script>
+/* ---- Hamburger menu (mobil) ---- */
+(function () {
+  var header = document.querySelector('.b-nav'), toggle = document.querySelector('.nav-toggle');
+  if (!toggle) return;
+  function set(open) { header.classList.toggle('nav-open', open); toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  toggle.addEventListener('click', function () { set(!header.classList.contains('nav-open')); });
+  header.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('click', function (e) { if (!header.classList.contains('nav-open') || header.contains(e.target)) return; set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
 <script>
 /* ---- Vyžrebuj 3 kartičky: zo zaškrtnutých kategórií (môžu byť z tej istej), zoradené ako set ---- */
 (function () {
