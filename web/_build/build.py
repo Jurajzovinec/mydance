@@ -216,7 +216,7 @@ def trainer_html() -> str:
     return (
         '<section class="trainer" id="trener"><div class="wrap trainer__grid">'
         '<div><h2 class="h-site">Tréner<span class="dot">.</span></h2>'
-        '<ul class="trainer__lines"><li>Napíš mi, čo doplniť</li><li>Pošli video</li><li>Spytaj sa na hocičo</li></ul></div>'
+        '<ul class="trainer__lines"><li>Napíš mi, čo doplniť</li><li>Pošli video</li><li>Spytaj sa na hocičo</li><li>alebo daj vedieť, čo sme ešte netrénovali</li></ul></div>'
         f'<ul class="linklist">{rows}</ul></div></section>'
     )
 
