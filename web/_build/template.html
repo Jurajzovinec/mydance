@@ -179,6 +179,9 @@ a { color: inherit; }
 /* ---------- Tréner: kontakt ---------- */
 .trainer { padding: 0 0 72px; }
 .trainer__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+.trainer__lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.trainer__lines li { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.4; color: #555; }
+.trainer__lines li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
 
 .tuts .h-site { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tuts .tag { font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 10px; }
