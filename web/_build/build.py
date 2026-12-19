@@ -74,6 +74,18 @@ def esc(s: str) -> str:
 DEFAULT_ON = {"top-rocks", "footwork", "freeze"}  # Akro doma nepôjde - prednastavené vypnuté
 deck = [{"name": card["name"], "cat": c["id"], "label": c["label"], "videos": VIDEOS.get((c["id"], card["name"].casefold()), [])}
         for c, card in all_cards]
+# Kroky, ktoré sme ešte netrénovali: klik na kartu = toast + výmena za trénovanú kartu z tej istej kategórie
+NOT_TRAINED = {
+    ("footwork", "12 step"), ("top-rocks", "Shuffle"), ("footwork", "Pretzel"),
+    ("footwork", "Vonkajší sweep"), ("footwork", "Vnútorný sweep"),
+    ("moves", "Flare"), ("moves", "Windmill"),
+    ("freeze", "Chill"), ("freeze", "Elbow freeze"), ("freeze", "Nike freeze"), ("freeze", "Invert"),
+}
+_card_keys = {(c["id"], card["name"]) for c, card in all_cards}
+_unknown = sorted(k for k in NOT_TRAINED if k not in _card_keys)
+assert not _unknown, f"NOT_TRAINED obsahuje neznáme karty: {_unknown}"
+for d in deck:
+    d["trained"] = (d["cat"], d["name"]) not in NOT_TRAINED
 WITH_VIDEO = sum(1 for d in deck if d["videos"])
 MULTI = sum(1 for d in deck if len(d["videos"]) > 1)
 DECK_JSON = json.dumps(deck, ensure_ascii=False).replace("</", "<\\/")
@@ -97,6 +109,7 @@ def draw_html() -> str:
         f'<div class="draw__filters" role="group" aria-label="Kategórie, z ktorých žrebovať">{chips}</div>'
         f'<button type="button" class="btn btn--cta draw__btn">Vyžrebuj 3 kartičky</button></div>'
         f'<div class="draw__board" aria-live="polite">{slots}</div></div>'
+        '<div class="toast" role="status" aria-live="polite"></div>'
         '<div class="modal" hidden><div class="modal__backdrop" data-close></div>'
         '<div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">'
         '<button type="button" class="modal__close" data-close aria-label="Zavrieť">×</button><div class="modal__body"></div></div></div>'
@@ -232,3 +245,4 @@ if PDF_SRC.exists():
 print(f"{OUT} ({OUT.stat().st_size / 1024:.0f} KB) · karticky.pdf: {pdf}")
 print(f"{total} kartičiek, {pages} strán; " + ", ".join(f'{c["label"]}={len(c["cards"])}' for c in cats_web))
 print(f"{WITH_VIDEO}/{len(deck)} kariet má video, {MULTI} s viacerými variáciami ({VIDEO_BASE})")
+print(f"Netrénované: {sum(1 for d in deck if not d['trained'])} kariet")

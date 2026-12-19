@@ -15,6 +15,7 @@ Cards/output.html
 Cards/output.png
 Cards/output.pdf
 Cards/node_modules/
+__pycache__/
 
 # web-ready videá sú na R2; v repozitári zostáva len manifest.json pre build
 web/public/video/*.mp4

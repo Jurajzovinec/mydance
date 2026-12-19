@@ -60,6 +60,8 @@ a { color: inherit; }
 .fcard--btn { cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
 .fcard--btn:hover { transform: translateY(-4px); box-shadow: 0 22px 36px -16px rgba(0,0,0,.5); }
 .fcard--btn:focus-visible { outline: none; transform: translateY(-4px); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brand); }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 90; transform: translate(-50%, 14px); background: rgba(28,28,28,.94); color: #fff; font: 700 15px/1.3 var(--font-head); padding: 14px 22px; border-radius: 999px; box-shadow: 0 16px 40px -16px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; max-width: calc(100% - 32px); text-align: center; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 .modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; opacity: 0; transition: opacity .25s ease; }
 .modal[hidden] { display: none; }
 .modal.is-open { opacity: 1; }
@@ -250,7 +252,7 @@ a { color: inherit; }
   .modal__cap { margin-top: 12px; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .social a, .slot .flip, .modal, .modal__box, .fcard--btn, .nav-toggle span { transition: none; }
+  .btn, .social a, .slot .flip, .modal, .modal__box, .fcard--btn, .nav-toggle span, .toast { transition: none; }
 }
 </style>
 </head>
@@ -375,6 +377,39 @@ a { color: inherit; }
       if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       modal.querySelector('.modal__close').focus();
     }
+    var toast = sec.querySelector('.toast'), toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg; toast.classList.add('is-on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2600);
+    }
+    function renderCard(slot, c) {
+      slot.__card = c;
+      var el = slot.querySelector('.front .fcard');
+      el.outerHTML = fcardHtml(c);
+      el = slot.querySelector('.front .fcard');
+      el.classList.add('fcard--btn'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', c.name + (c.trained === false ? ' – ešte netrénované' : (c.videos && c.videos.length ? ' – mrkni video' : ' – zatiaľ bez videa')));
+      el.onclick = function () { if (c.trained === false) replaceUntrained(slot, c); else openModal(c); };
+      el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (c.trained === false) replaceUntrained(slot, c); else openModal(c); } };
+      var cap = slot.querySelector('.slot__cat'), col = CAT_COLOR[c.cat];
+      cap.innerHTML = '<i></i>' + esc(c.label);
+      cap.style.setProperty('--c', 'var(--' + col + ')');
+      cap.style.setProperty('--c-x', 'var(--' + col + '-x)');
+    }
+    function replaceUntrained(slot, c) {
+      var shown = slots.map(function (sl) { return sl.__card && sl.__card.name; });
+      var pool = deck.filter(function (x) { return x.cat === c.cat && x.trained !== false && shown.indexOf(x.name) < 0; });
+      if (!pool.length) pool = deck.filter(function (x) { return x.cat === c.cat && x.trained !== false; });
+      var repl = pool[Math.floor(Math.random() * pool.length)] || c;
+      showToast('Hoplá, toto sme ešte netrénovali');
+      var flip = slot.querySelector('.flip');
+      flip.classList.remove('flipped');
+      setTimeout(function () {
+        renderCard(slot, repl);
+        setTimeout(function () { flip.classList.add('flipped'); }, reduce ? 0 : 80);
+      }, reduce ? 0 : 480);
+    }
     modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeModal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
     function sync() {
@@ -411,15 +446,8 @@ a { color: inherit; }
           if (!c) return;
           var col = CAT_COLOR[c.cat];
           s.querySelector('.front').innerHTML = fcardHtml(c);
-          var el = s.querySelector('.front .fcard'), card = c;
-          el.classList.add('fcard--btn'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
-          el.setAttribute('aria-label', c.name + (c.videos && c.videos.length ? ' – mrkni video' : ' – zatiaľ bez videa'));
-          el.onclick = function () { openModal(card); };
-          el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); } };
-          var cap = s.querySelector('.slot__cat');
-          cap.innerHTML = '<i></i>' + esc(c.label);
-          cap.style.setProperty('--c', 'var(--' + col + ')');
-          cap.style.setProperty('--c-x', 'var(--' + col + '-x)');
+          s.querySelector('.front').innerHTML = fcardHtml(c);
+          renderCard(s, c);
           setTimeout(function () {
             s.querySelector('.flip').classList.add('flipped');
             if (i === pick.length - 1) btn.disabled = enabled.length === 0;
