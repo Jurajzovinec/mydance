@@ -189,6 +189,12 @@ a { color: inherit; }
 .trainer__lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
 .trainer__lines li { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.4; color: #555; }
 .trainer__lines li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+/* kontaktný zoznam: ikona aplikácie vľavo (40px kruh s bielym glyfom, farba --app-bg z build.py), text, tag */
+.linklist--apps a { grid-template-columns: 40px 1fr auto; }
+.linklist--apps b, .linklist--apps span { grid-column: 2; }
+.linklist--apps i { grid-column: 3; }
+.linklist--apps .app { grid-column: 1; grid-row: 1 / span 2; width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: var(--app-bg); color: #fff; fill: currentColor; transition: transform .15s ease; }
+.linklist--apps a:hover .app, .linklist--apps a:focus-visible .app { transform: scale(1.08); }
 
 .tuts .h-site { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tuts .tag { font: 700 10px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 10px; }
