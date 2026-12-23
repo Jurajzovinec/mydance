@@ -136,10 +136,19 @@ SONG = {
 }
 
 
+PLAY_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" width="12" height="12" style="width:12px;height:12px">'
+            '<path d="M7 4v16l13-8z" fill="currentColor"/></svg>')
+
+
 def music_html() -> str:
     rows = "".join(
-        f'<li><a href="{u}" target="_blank" rel="noopener"><b>{esc(n)}</b><span>{esc(d)}</span><i>SoundCloud ↗</i></a></li>'
-        for n, d, u in DJS
+        f'<li class="dj">'
+        f'<div class="dj__row"><div class="dj__text"><b>{esc(n)}</b><span>{esc(d)}</span></div>'
+        f'<div class="dj__actions">'
+        f'<button type="button" class="dj__play" data-url="{u}" aria-expanded="false" aria-controls="sc-{i}">{PLAY_SVG}<span>Prehrať mixy</span></button>'
+        f'<a class="dj__link" href="{u}" target="_blank" rel="noopener">SoundCloud ↗</a></div></div>'
+        f'<div class="dj__player" id="sc-{i}" hidden></div></li>'
+        for i, (n, d, u) in enumerate(DJS)
     )
     links = "".join(
         f'<a class="btn btn--ghost" href="{u}" target="_blank" rel="noopener">{esc(t)} ↗</a>' for t, u in SONG["links"]
@@ -147,14 +156,12 @@ def music_html() -> str:
     return (
         f'<section class="music" id="hudba"><div class="wrap">'
         f'<h2 class="h-site">Hudba</h2><p class="sub">DJ mixy na tréning a pieseň na vystúpenie.</p>'
-        f'<div class="music__grid"><div><p class="music__label">DJ na tréning</p><ul class="linklist">{rows}</ul></div>'
+        f'<div class="music__grid"><div><p class="music__label">DJ na tréning</p><ul class="djlist">{rows}</ul>'
+        f'<p class="music__note">Prehrávač sa načíta z SoundCloudu až po kliknutí na „Prehrať mixy“.</p></div>'
         f'<div class="song"><p class="music__label">Pieseň na vystúpenie</p><p class="song__title">{esc(SONG["title"])}</p>'
         f'<p class="song__artist">{esc(SONG["artist"])}</p><p class="song__meta">{esc(SONG["meta"])}</p>'
         f'<div class="song__links">{links}</div></div></div></div></section>'
     )
-
-
-# --- Videa krokov: manifest z Video/optimize.py -> mriežka podľa kategórie -------------------------
 
 
 def video_fig(v: dict) -> str:
